@@ -21,7 +21,7 @@
 4. **Checkout:** os botões levam para `payfast.greenn.com.br/185305/offer/9IaGha`, o mesmo link do botão da VTurb, e repassam as UTMs da URL.
 
 ## Conferir
-- **Teste do pitch:** depois de publicar, abra `teste-pitch.html`. É uma cópia da página que abre 8 segundos depois de o vídeo começar a tocar. Se a página abrir, está funcionando. Depois **apague o `teste-pitch.html` do repositório**.
+- **Teste do pitch:** já feito em 30/11/2026. A página abriu sozinha no tempo configurado, com o vídeo tocando.
 - Abra `index.html?abrir=1` para ver a página inteira sem esperar o vídeo.
 - Sem o `?abrir=1`, a página deve mostrar só o vídeo até o minuto do pitch de cada lead.
 

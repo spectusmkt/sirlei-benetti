@@ -10,10 +10,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-<!-- ============================================================
-     PIXEL / RASTREAMENTO
-     Cole aqui o Pixel da Meta (e UTMify, GTM etc.), se usar.
-     ============================================================ -->
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1060841889379740');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1060841889379740&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 
 <style>
 :root{
@@ -80,9 +88,10 @@ h2 em{font-style:normal;color:var(--vinho)}
 .hoje b{font-size:26px}
 
 /* garantia */
-.garantia{display:flex;gap:18px;align-items:center}
+.garantia{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.garantia h2{text-align:center!important}
 .garantia img{width:120px;flex:0 0 120px}
-.garantia h2{text-align:left}
+
 
 /* autoridade */
 .sirlei{display:grid;gap:18px}
@@ -118,6 +127,39 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--texto-su
   .sirlei{grid-template-columns:300px 1fr;align-items:start}
   .prints{grid-template-columns:repeat(4,1fr)}
 }
+/* faixa de prova abaixo do vídeo */
+.faixa-prova{display:flex;text-align:left;line-height:1.35;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-size:14px;color:var(--texto-suave)}
+.fotinhas{display:flex;flex-shrink:0;padding-left:8px}
+.fotinhas img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--bege);margin-left:-8px}
+
+/* checks */
+ul.checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+ul.checks li{position:relative;padding-left:32px}
+ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--vinho);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+/* identificação */
+.ident{display:grid;gap:10px;margin-top:18px}
+.ident div{background:var(--branco);border:1px solid var(--linha);border-radius:10px;padding:14px 16px 14px 46px;position:relative}
+.ident div:before{content:"✓";position:absolute;left:14px;top:13px;width:20px;height:20px;border:2px solid var(--vinho);border-radius:50%;color:var(--vinho);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+/* carrossel */
+.carrossel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;margin-top:18px;-webkit-overflow-scrolling:touch}
+.carrossel img{flex:0 0 72%;max-width:300px;scroll-snap-align:center;border-radius:12px;border:1px solid var(--linha);background:#fff}
+/* história */
+.foto-sirlei{width:100%;border-radius:14px;max-height:560px;object-fit:cover;object-position:top}
+.destaque{font-weight:700;font-size:19px;color:var(--vinho)}
+/* bônus */
+.preco-bonus{margin-top:8px;font-size:15px}
+.preco-bonus s{color:var(--texto-suave)}
+.preco-bonus b{color:var(--cta);font-size:18px}
+/* oferta */
+.oferta{background:var(--branco);color:var(--texto);border-radius:16px;padding:26px 18px;text-align:center}
+.oferta h2{color:var(--texto)!important;font-size:22px}
+.oferta .stack{background:var(--bege-claro);margin-top:16px;text-align:left}
+.oferta .stack s{color:var(--texto-suave)}
+.de-total{margin:18px 0 0;color:var(--texto-suave)}
+.oferta .valor{font-size:36px;white-space:nowrap;font-weight:900;color:var(--vinho);line-height:1.1;margin-top:4px}
+.oferta .vista{color:var(--texto-suave)}
+.mini{font-size:13px;color:var(--texto-suave);margin:12px 0 0}
+@media (min-width:768px){.carrossel img{flex-basis:30%}.garantia{flex-direction:row;text-align:left}.garantia h2{text-align:left!important}.oferta .valor{font-size:44px}}
 </style>
 </head>
 <body>
@@ -138,145 +180,160 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--texto-su
 
 <!-- ======= TUDO ABAIXO FICA ESCONDIDO ATÉ O PITCH ======= -->
 <div class="esconder">
-<!-- 1. PRIMEIRO ELEMENTO APÓS O PITCH: CTA + PREÇO -->
-<section style="padding-top:26px">
+<!-- 1. LOGO ABAIXO DO VÍDEO: CTA + PROVA RÁPIDA -->
+<section style="padding:18px 0 34px">
   <div class="wrap">
-    <div class="preco-box">
-      <div class="de">Tudo o que a Sirlei mostrou no vídeo soma quase R$ 2.200</div>
-      <div class="parc">Hoje, por apenas</div>
-      <div class="valor">12x de R$ 30,54</div>
-      <div class="vista">ou R$ 297 à vista</div>
-      <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero entrar na Chave da Comunicação<small>12x de R$ 30,54 · acesso imediato</small></a>
-      <div class="selos"><span>Acesso imediato</span><span>1 ano de acesso</span><span>7 dias de garantia</span></div>
+    <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero mostrar o meu valor<small>Acesso imediato · 7 dias de garantia</small></a>
+    <div class="faixa-prova">
+      <div class="fotinhas"><img src="assets/palco-1.jpg" alt=""><img src="assets/palco-2.jpg" alt=""><img src="assets/palco-3.jpg" alt=""></div>
+      <span><b>+600 palestras</b> e <b>+250 mil pessoas</b> impactadas pela Sirlei</span>
     </div>
   </div>
 </section>
 
-<!-- 2. O QUE VOCÊ RECEBE -->
+<!-- 2. PROMESSA + BENEFÍCIOS (desejo primário, igual à VSL) -->
 <section class="claro">
   <div class="wrap">
-    <span class="kicker">O que você recebe</span>
-    <h2>A <em>Ordem da Comunicação</em> completa, em 4 etapas</h2>
-    <p class="center muted">Do desbloqueio à presença, de dentro para fora. Para você parar de travar nas situações que valem dinheiro e colocar o seu valor na mesa já na sua próxima reunião, negociação ou vídeo.</p>
+    <h2>Faça o seu valor ser <em>visto, reconhecido e pago</em></h2>
+    <p class="center muted">Para quem é competente, entrega resultado, mas sente que vale mais do que ganha.</p>
+    <ul class="checks">
+      <li>Coloque a sua ideia na mesa na próxima reunião, sem pedir licença, e saia de lá com todo mundo sabendo que a ideia foi sua.</li>
+      <li>Chegue à conversa de aumento ou de promoção sabendo exatamente o que dizer.</li>
+      <li>Responda "quanto custa?" com calma, sem se desculpar e sem dar desconto antes de o cliente pedir.</li>
+      <li>Grave o vídeo que você adia há meses, e seja encontrado por quem precisa do seu trabalho.</li>
+      <li>Tudo isso sem virar outra pessoa: é, finalmente, ser visto e pago por quem você já é.</li>
+    </ul>
+    <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero destravar o meu valor<small>12x de R$ 30,54 · acesso imediato</small></a>
+  </div>
+</section>
+
+<!-- 3. PROVA (mensagens reais sobre as palestras; trocar por alunos quando houver) -->
+<section>
+  <div class="wrap">
+    <h2>O que as pessoas dizem depois de uma <em>palestra da Sirlei</em></h2>
+    <div class="carrossel">
+      <img src="assets/print-1.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
+      <img src="assets/print-2.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
+      <img src="assets/print-3.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
+      <img src="assets/print-4.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
+    </div>
+    <p class="center muted" style="font-size:13px;margin-top:8px">Arraste para o lado →</p>
+  </div>
+</section>
+
+<!-- 4. IDENTIFICAÇÃO -->
+<section class="claro">
+  <div class="wrap">
+    <h2 style="text-align:left">Se você se reconhece em pelo menos uma destas situações, a Chave da Comunicação foi feita para você:</h2>
+    <div class="ident">
+      <div>Você entrega resultado, mas vê pessoas menos preparadas sendo promovidas no seu lugar.</div>
+      <div>Trabalha por conta própria ou tem um negócio, e sabe que poderia cobrar e vender mais, mas trava na hora de mostrar o seu trabalho.</div>
+      <div>Tem a melhor ideia da sala, mas fica em silêncio na reunião, e depois alguém fala e leva o crédito.</div>
+      <div>Sai de conversas importantes pensando: "era isso que eu deveria ter falado".</div>
+      <div>Já fez curso de oratória, aprendeu técnica, e continua travando na hora que vale.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. HISTÓRIA DA ESPECIALISTA (fatos da VSL) -->
+<section>
+  <div class="wrap">
+    <img class="foto-sirlei" src="assets/sirlei.jpg" alt="Sirlei Benetti" loading="lazy">
+    <h2 style="text-align:left;margin-top:22px">Prazer, eu sou a Sirlei.</h2>
+    <p class="muted" style="margin-top:-8px;font-style:italic">Comunicadora, palestrante e autora de dois livros best-sellers, entre eles <i>Você Nasceu Pra Comunicar</i></p>
+    <p>Foram quase duas décadas na televisão e no rádio. Apresentei telejornais, programas ao vivo, comandei redação e liderei equipes. Eu sabia falar diante de uma câmera.</p>
+    <p>Só que, quando eu saí da TV, pela primeira vez precisei falar <b>sobre o meu próprio trabalho</b>, porque agora ninguém mais ia mostrar o meu valor por mim. <b>E eu travei.</b> Pegava o celular, gravava, apagava, tentava de novo, até desistir.</p>
+    <p>Em 2022, numa imersão, eu entendi o que estava acontecendo: <b>não era falta de técnica. Era medo do julgamento.</b> Era um freio de mão puxado.</p>
+    <p class="destaque">Quando eu soltei esse freio, escrevi a minha primeira palestra. Depois veio outra. E outra. Hoje são mais de 600, no Brasil e no exterior.</p>
+    <p>E, treinando pessoas em empresas, vi o mesmo padrão se repetir: gente brilhante, competente, crescendo menos do que podia, por um motivo que não tem nada a ver com competência. Foi para elas que eu organizei a <b>Ordem da Comunicação</b>.</p>
+    <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero aprender com a Sirlei<small>12x de R$ 30,54 · acesso imediato</small></a>
+  </div>
+</section>
+
+<!-- 6. O QUE VOCÊ RECEBE -->
+<section class="claro">
+  <div class="wrap">
+    <h2>Tudo o que você vai receber hoje</h2>
+    <p class="center muted">A <b>Ordem da Comunicação</b> completa, em 4 etapas, do desbloqueio à presença, de dentro para fora.</p>
     <div class="lista duas">
       <div class="item"><div class="n">ETAPA 01</div><h3>O Desbloqueio do Freio de Mão</h3><p>Você identifica o que te trava (o medo do julgamento, a necessidade de aprovação) e aprende a não deixar isso decidir por você na hora H.</p></div>
       <div class="item"><div class="n">ETAPA 02</div><h3>O Mapa da Clareza</h3><p>Um jeito simples de organizar o pensamento em poucos minutos antes de qualquer conversa importante, para ir direto ao ponto.</p></div>
       <div class="item"><div class="n">ETAPA 03</div><h3>As Estruturas de Valor</h3><p>Como transformar o que você pensa numa mensagem que o outro entende e valoriza: apresentar um projeto, pedir um aumento, defender o seu preço.</p></div>
       <div class="item"><div class="n">ETAPA 04</div><h3>A Presença que Convence</h3><p>Voz, olhar, postura, ritmo e pausas, colocados por último, como devem ser.</p></div>
     </div>
-    <p class="center muted" style="margin-top:18px">Aulas objetivas. Você assiste no seu tempo e aplica na próxima conversa.</p>
+    <ul class="checks" style="margin-top:22px">
+      <li>Aulas objetivas, direto ao ponto: você não precisa parar a sua vida.</li>
+      <li>Assista no seu tempo e aplique na próxima conversa.</li>
+      <li>1 ano de acesso para ver e rever quantas vezes quiser.</li>
+    </ul>
   </div>
 </section>
 
-<!-- 3. BÔNUS -->
+<!-- 7. BÔNUS -->
 <section>
   <div class="wrap">
-    <span class="kicker">Bônus</span>
-    <h2>E você ainda recebe <em>4 bônus</em></h2>
+    <h2>🎁 E ainda <em>4 bônus</em> para acelerar o seu resultado</h2>
     <div class="lista">
       <div class="item"><div class="n">BÔNUS 01</div><h3>Exercícios de Desbloqueio de 5 Minutos</h3><p>Para os minutos antes de uma reunião, entrevista ou gravação, quando o nervosismo chega.</p></div>
       <div class="item"><div class="n">BÔNUS 02</div><h3>Roteiros Prontos para as Conversas que Valem Dinheiro</h3><p>Pedir aumento, apresentar um projeto, defender o seu preço. Você nunca mais começa da página em branco.</p></div>
       <div class="item"><div class="n">BÔNUS 03</div><h3>Treinamento de Presença e Impacto</h3><p>Voz, postura, olhar e ritmo, para entregar à altura do que você tem para dizer.</p></div>
-      <div class="item"><div class="n">BÔNUS 04</div><h3>Do Silêncio ao Story… e do Story ao Reel</h3><p>Depois de destravar, o mercado precisa saber que você existe. O método que a Sirlei usa para transformar a rotina em 3 stories por dia, e uma experiência em um reel, sem inventar conteúdo.</p><span class="tag">Valor: R$ 197</span></div>
+      <div class="item"><div class="n">BÔNUS 04</div><h3>Do Silêncio ao Story… e do Story ao Reel</h3><p>Depois de destravar, o mercado precisa saber que você existe. O método que a Sirlei usa para transformar a rotina em 3 stories por dia, e uma experiência em um reel, sem inventar conteúdo.</p><div class="preco-bonus"><s>de R$ 197</s> por <b>R$ 0</b></div></div>
     </div>
   </div>
 </section>
 
-<!-- 4. EMPILHAMENTO + CTA -->
-<section class="vinho">
+<!-- 8. OFERTA -->
+<section class="vinho" id="oferta">
   <div class="wrap">
-    <span class="kicker">Recapitulando</span>
-    <h2>Tudo o que você leva hoje</h2>
-    <div class="stack">
-      <div><span>Treinamento A Chave da Comunicação</span><span>R$ 1.500</span></div>
-      <div><span>Bônus 1, 2 e 3</span><span>+ de R$ 500</span></div>
-      <div><span>Bônus 4: Do Silêncio ao Story… e do Story ao Reel</span><span>R$ 197</span></div>
-      <div><span>1 ano de acesso</span><span>incluso</span></div>
-      <div><span>Tudo isso soma</span><span>quase R$ 2.200</span></div>
+    <div class="oferta">
+      <h2>Hoje você entra na<br>A Chave da Comunicação por:</h2>
+      <div class="stack">
+        <div><span>Treinamento A Chave da Comunicação (1 ano de acesso)</span><span><s>R$ 1.500</s></span></div>
+        <div><span>Bônus 1, 2 e 3</span><span><s>+ de R$ 500</s></span></div>
+        <div><span>Bônus 4: Do Silêncio ao Story… e do Story ao Reel</span><span><s>R$ 197</s></span></div>
+      </div>
+      <p class="de-total">De <s>quase R$ 2.200</s> por:</p>
+      <div class="valor">12x de R$ 30,54</div>
+      <div class="vista">ou R$ 297 à vista</div>
+      <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero entrar agora<small>12x de R$ 30,54 · acesso imediato</small></a>
+      <p class="mini">🔒 Pagamento seguro processado pela Greenn</p>
+      <p class="mini">Menos de <b>um real por dia</b> para destravar a habilidade que decide o seu salário, os seus clientes e as suas oportunidades.</p>
     </div>
-    <p class="hoje">Hoje: <b>12x de R$ 30,54</b><br>ou R$ 297 à vista</p>
-    <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero entrar na Chave da Comunicação<small>12x de R$ 30,54 · acesso imediato</small></a>
   </div>
 </section>
 
-<!-- 5. GARANTIA -->
+<!-- 9. GARANTIA -->
 <section>
   <div class="wrap">
     <div class="garantia">
       <img src="assets/selo-garantia.png" alt="Selo de 7 dias de garantia incondicional" width="120" height="120" loading="lazy">
       <div>
-        <h2>Seu risco é zero</h2>
-        <p style="margin:0">Você tem <b>7 dias de garantia incondicional</b>. Entre, assista, conheça o método. Se em até 7 dias sentir que não é para você, é só pedir o reembolso e você recebe 100% do seu dinheiro de volta, sem perguntas.</p>
+        <h2>Experimente sem risco</h2>
+        <p style="margin:0">Você tem <b>7 dias de garantia incondicional</b>. Entre, assista, conheça o método e leve para a sua próxima conversa importante. Se em até 7 dias sentir que não é para você, peça o reembolso e receba 100% do seu dinheiro de volta, sem perguntas.</p>
       </div>
     </div>
+    <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero mostrar o meu valor<small>12x de R$ 30,54 · acesso imediato</small></a>
   </div>
 </section>
 
-<!-- 6. QUEM É SIRLEI -->
+<!-- 10. FAQ -->
 <section class="claro">
   <div class="wrap">
-    <span class="kicker">Com quem você vai aprender</span>
-    <div class="sirlei">
-      <img class="foto" src="assets/sirlei.jpg" alt="Sirlei Benetti" loading="lazy">
-      <div>
-        <h2 style="text-align:left">Sirlei Benetti</h2>
-        <p class="muted" style="margin-top:-8px;font-size:14px;letter-spacing:.08em">PALESTRANTE · MENTORA · ESCRITORA</p>
-        <p>Comunicadora por formação, com quase 20 anos de rádio e televisão, falando ao vivo para milhares de pessoas. E, mesmo assim, já sentiu o freio de mão puxar quando saiu da TV e precisou recomeçar.</p>
-        <p>Foi dessa experiência, somada aos palcos, à mentoria e ao trabalho com empresas, que nasceu a Ordem da Comunicação.</p>
-        <div class="numeros">
-          <div><b>+250 mil</b><span>pessoas impactadas em palestras e treinamentos</span></div>
-          <div><b>+200</b><span>empresas atendidas</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="fotos">
-      <img src="assets/palco-1.jpg" alt="Sirlei Benetti em palestra" loading="lazy">
-      <img src="assets/palco-2.jpg" alt="Sirlei Benetti no palco" loading="lazy">
-      <img src="assets/palco-3.jpg" alt="Sirlei Benetti com o público" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<!-- 7. PROVA (mensagens reais sobre as palestras; trocar por depoimentos de alunos quando houver) -->
-<section>
-  <div class="wrap">
-    <span class="kicker">Prova social</span>
-    <h2>O que as pessoas dizem depois de uma <em>palestra da Sirlei</em></h2>
-    <div class="prints">
-      <img src="assets/print-1.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
-      <img src="assets/print-2.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
-      <img src="assets/print-3.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
-      <img src="assets/print-4.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
-    </div>
-    <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero entrar na Chave da Comunicação<small>12x de R$ 30,54 · acesso imediato</small></a>
-  </div>
-</section>
-
-<!-- 8. FAQ (as duas primeiras são as dúvidas que o método indica como mais clicadas) -->
-<section class="claro">
-  <div class="wrap">
-    <h2>Perguntas frequentes</h2>
-    <details><summary>Quando eu recebo o acesso?</summary><p>Na hora. Assim que o pagamento é aprovado, o acesso chega no seu e-mail.</p></details>
-    <details><summary>Por quanto tempo tenho acesso?</summary><p>1 ano completo, para ver e rever quantas vezes quiser.</p></details>
-    <details><summary>Preciso já falar bem?</summary><p>Não. O treinamento foi feito justamente para quem trava.</p></details>
-    <details><summary>Serve para a minha profissão?</summary><p>Se o seu trabalho depende de reunião, negociação, venda, liderança ou vídeo, serve.</p></details>
-    <details><summary>Em quanto tempo vejo resultado?</summary><p>Os exercícios de desbloqueio você aplica já na próxima conversa importante.</p></details>
-    <details><summary>E se não for para mim?</summary><p>Você tem 7 dias de garantia incondicional. Pede o reembolso e recebe 100% de volta.</p></details>
-  </div>
-</section>
-
-<!-- 9. FECHAMENTO -->
-<section class="vinho">
-  <div class="wrap center">
-    <h2>O seu conhecimento está aí.<br>O seu valor está aí.</h2>
-    <p>Só falta soltar o freio de mão.</p>
-    <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero entrar na Chave da Comunicação<small>12x de R$ 30,54 · acesso imediato</small></a>
-    <div class="selos" style="color:#e9cfd5"><span>Acesso imediato</span><span>1 ano de acesso</span><span>7 dias de garantia</span></div>
+    <h2>Ficou alguma dúvida?</h2>
+    <details><summary>Como e quando eu recebo o acesso?</summary><p>Na hora. Assim que o pagamento é aprovado, os dados de acesso chegam no seu e-mail.</p></details>
+    <details><summary>Por quanto tempo tenho acesso?</summary><p>1 ano completo, para ver e rever as aulas quantas vezes quiser.</p></details>
+    <details><summary>Já fiz curso de oratória e não adiantou. O que muda aqui?</summary><p>Muda a ordem. A técnica (voz, postura, roteiro) acontece depois que você já decidiu falar, e o que te trava acontece antes: o medo do julgamento. Aqui você começa pelo desbloqueio e só deixa a técnica para o final.</p></details>
+    <details><summary>Sou uma pessoa tímida. Funciona para mim?</summary><p>Funciona. Timidez não é falta de capacidade. O treinamento foi feito justamente para quem trava, e começa pelo que está por trás dessa trava.</p></details>
+    <details><summary>Preciso já falar bem para começar?</summary><p>Não. Você começa de onde está.</p></details>
+    <details><summary>Serve para a minha profissão?</summary><p>Se o seu trabalho depende de reunião, negociação, venda, liderança, atendimento ou vídeo, serve: para quem é CLT, autônomo, profissional liberal ou tem um negócio.</p></details>
+    <details><summary>Tenho pouco tempo. Vou conseguir acompanhar?</summary><p>Sim. As aulas são objetivas, você assiste no seu tempo e aplica na próxima conversa. Não precisa parar a sua vida.</p></details>
+    <details><summary>Em quanto tempo vejo resultado?</summary><p>Os exercícios de desbloqueio você aplica já na próxima reunião, negociação ou conversa importante.</p></details>
+    <details><summary>E se não for para mim?</summary><p>Você tem 7 dias de garantia incondicional: pede o reembolso dentro do prazo e recebe de volta tudo o que pagou.</p></details>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">© Sirlei Benetti · A Chave da Comunicação · Todos os direitos reservados</div>
+  <div class="wrap">A Chave da Comunicação · Sirlei Benetti · Todos os direitos reservados</div>
 </footer>
 </div>
 
@@ -289,6 +346,10 @@ footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--texto-su
     a.href += (a.href.indexOf('?') > -1 ? '&' : '?') + q;
   });
 })();
+/* Evento de início de checkout no Pixel ao clicar em qualquer botão de compra */
+document.querySelectorAll('a.cta').forEach(function(a){
+  a.addEventListener('click', function(){ if (window.fbq) fbq('track', 'InitiateCheckout', {value: 297, currency: 'BRL'}); });
+});
 </script>
 
 <script>

@@ -6,7 +6,7 @@
 - `assets/`: imagens já comprimidas.
 
 ## Antes de publicar
-1. **Embed:** o `index.html` já está com o embed do teste A/B. Em `aberta.html`, troque o bloco `<div class="video-placeholder">` pelo embed de uma VSL **separada** na VTurb, fora do teste A/B, para não misturar esse público com o tráfego pago.
+1. **Embeds:** `index.html` usa o teste A/B das 4 leads; `aberta.html` usa o player avulso (6b0e339e…).
 2. **Abertura no pitch:** já está configurada no próprio `index.html`, sem precisar mexer na VTurb. Quando o player carrega, ele assume o ID do vídeo sorteado, e a página abre no pitch daquela lead:
 
    | Vídeo | Pitch |
@@ -17,7 +17,7 @@
    | LEAD4 | 920 s (15:20) |
 
    Os tempos vêm do botão "GARANTA SUA VAGA AGORA!" de cada vídeo. Se trocar vídeos ou tempos, ajuste a tabela `PITCH_POR_VIDEO` no fim do `index.html`.
-3. **Pixel:** cole o Pixel da Meta (e UTMify ou GTM, se usar) no bloco "PIXEL / RASTREAMENTO" das duas páginas.
+3. **Pixel da Meta (1060841889379740):** já instalado nas duas páginas, com PageView ao abrir e InitiateCheckout ao clicar no botão de compra.
 4. **Checkout:** os botões levam para `payfast.greenn.com.br/185305/offer/9IaGha`, o mesmo link do botão da VTurb, e repassam as UTMs da URL.
 
 ## Conferir

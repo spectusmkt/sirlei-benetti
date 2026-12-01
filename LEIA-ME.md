@@ -1,31 +1,23 @@
-# Página A Chave da Comunicação
+# Páginas da Sirlei Benetti
 
-## Arquivos
-- `index.html`: página de **tráfego** (fechada). Só a VSL aparece; o resto abre no pitch.
-- `aberta.html`: página **aberta** (tudo visível desde o início), para bio, orgânico e, depois, remarketing.
-- `assets/`: imagens já comprimidas.
+## Endereços
+| Caminho | Página | Uso |
+|---|---|---|
+| `/acc/` | **Fechada** (abre no pitch de cada lead) | Tráfego pago, com o teste A/B das 4 leads |
+| `/cc/` | **Aberta** (tudo visível) | Bio e orgânico |
+| `/` | Redireciona para `/cc/` | |
 
-## Antes de publicar
-1. **Embeds:** `index.html` usa o teste A/B das 4 leads; `aberta.html` usa o player avulso (6b0e339e…).
-2. **Abertura no pitch:** já está configurada no próprio `index.html`, sem precisar mexer na VTurb. Quando o player carrega, ele assume o ID do vídeo sorteado, e a página abre no pitch daquela lead:
+Domínio: `sirleibenetticursos.com.br` (DNS no Registro.br apontando para o GitHub Pages).
 
-   | Vídeo | Pitch |
-   |---|---|
-   | LEAD1 | 975 s (16:15) |
-   | LEAD2 | 900 s (15:00) |
-   | LEAD3 | 900 s (15:00) |
-   | LEAD4 | 920 s (15:20) |
-
-   Os tempos vêm do botão "GARANTA SUA VAGA AGORA!" de cada vídeo. Se trocar vídeos ou tempos, ajuste a tabela `PITCH_POR_VIDEO` no fim do `index.html`.
-3. **Pixel da Meta (1060841889379740):** já instalado nas duas páginas, com PageView ao abrir e InitiateCheckout ao clicar no botão de compra.
-4. **Checkout:** os botões levam para `payfast.greenn.com.br/185305/offer/9IaGha`, o mesmo link do botão da VTurb, e repassam as UTMs da URL.
+## O que já está configurado
+- **Embeds:** `/acc` usa o teste A/B (ab-6b0e15a4…); `/cc` usa o player avulso (6b0e339e…).
+- **Abertura no pitch (`/acc`):** feita pela própria página, que lê o vídeo sorteado. Tabela `PITCH_POR_VIDEO` no fim de `acc/index.html`:
+  - LEAD1: 975 s (16:15)
+  - LEAD2: 900 s (15:00)
+  - LEAD3: 900 s (15:00)
+  - LEAD4: 920 s (15:20)
+- **Pixel da Meta (1060841889379740):** PageView e InitiateCheckout (clique no botão).
+- **Checkout:** `payfast.greenn.com.br/185305/offer/9IaGha`, repassando as UTMs da URL.
 
 ## Conferir
-- **Teste do pitch:** já feito em 30/11/2026. A página abriu sozinha no tempo configurado, com o vídeo tocando.
-- Abra `index.html?abrir=1` para ver a página inteira sem esperar o vídeo.
-- Sem o `?abrir=1`, a página deve mostrar só o vídeo até o minuto do pitch de cada lead.
-
-## Publicar no GitHub Pages
-1. Crie um repositório e suba **o conteúdo desta pasta**.
-2. Em Settings → Pages, escolha a branch `main` e a pasta `/ (root)`.
-3. Se for usar o domínio próprio, configure o domínio em Settings → Pages (Custom domain) e o CNAME no seu DNS.
+- `/acc/?abrir=1` mostra a página inteira sem esperar o vídeo.

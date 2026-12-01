@@ -139,29 +139,28 @@ footer{padding:30px 0 44px;text-align:center;font-size:12px;color:var(--suave);b
 </head>
 <body>
 
-<!-- ============ TOPO (PÁGINA ABERTA: bio, orgânico e remarketing) ============
-     Use o parâmetro src na URL para separar as origens na VTurb e no checkout:
-     aberta.html?src=bio | ?src=organico | ?src=remarketing -->
+<!-- ============ TOPO (TRÁFEGO: página fechada) ============
+     Pelo método: só headline + VSL. -->
 <header class="topo">
   <div class="wrap">
     <h1>Por que quem <b>cresce na carreira</b> quase nunca é quem tem <b>mais competência</b>?</h1>
     <p class="comp">Assista ao vídeo e descubra o que essas pessoas fazem de diferente, e como fazer o mesmo já na sua próxima reunião.</p>
     <p class="sub">Não tem a ver com curso de oratória, decorar técnicas ou virar outra pessoa.</p>
     <div class="video">
-      <!-- ============================================================
-           COLE AQUI O EMBED DA VSL DA PÁGINA ABERTA (arquivo separado na VTurb, fora do teste A/B)
-           ============================================================ -->
-      <vturb-smartplayer id="vid-6b0e339e80a34016c0ff0ea6" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/157368f2-5a28-44e2-a490-ab578db47c07/players/6b0e339e80a34016c0ff0ea6/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+      <!-- EMBED DO TESTE A/B DA VTURB (4 leads) -->
+      <vturb-smartplayer id="ab-6b0e15a4837f1bee9ed9e5ff" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/157368f2-5a28-44e2-a490-ab578db47c07/ab-test/6b0e15a4837f1bee9ed9e5ff/player.js", s.async=!0,document.head.appendChild(s); </script>
     </div>
   </div>
 </header>
 
+<!-- ======= TUDO ABAIXO FICA ESCONDIDO ATÉ O PITCH ======= -->
+<div class="esconder">
 <!-- 1. LOGO ABAIXO DO VÍDEO: CTA + PROVA RÁPIDA -->
 <section style="padding:18px 0 34px">
   <div class="wrap">
     <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero mostrar o meu valor →<small>Acesso imediato · 7 dias de garantia</small></a>
     <div class="faixa-prova">
-      <div class="fotinhas"><img src="assets/palco-1.jpg" alt=""><img src="assets/palco-2.jpg" alt=""><img src="assets/palco-3.jpg" alt=""></div>
+      <div class="fotinhas"><img src="../assets/palco-1.jpg" alt=""><img src="../assets/palco-2.jpg" alt=""><img src="../assets/palco-3.jpg" alt=""></div>
       <span><b>+600 palestras</b> e <b>+250 mil pessoas</b> impactadas pela Sirlei</span>
     </div>
   </div>
@@ -188,10 +187,10 @@ footer{padding:30px 0 44px;text-align:center;font-size:12px;color:var(--suave);b
   <div class="wrap">
     <h2>O que as pessoas dizem depois de uma <em>palestra da Sirlei</em></h2>
     <div class="carrossel">
-      <img src="assets/print-1.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
-      <img src="assets/print-2.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
-      <img src="assets/print-3.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
-      <img src="assets/print-4.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
+      <img src="../assets/print-1.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
+      <img src="../assets/print-2.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
+      <img src="../assets/print-3.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
+      <img src="../assets/print-4.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
     </div>
     <p class="center muted" style="font-size:13px;margin-top:8px">Arraste para o lado →</p>
   </div>
@@ -214,7 +213,7 @@ footer{padding:30px 0 44px;text-align:center;font-size:12px;color:var(--suave);b
 <!-- 5. HISTÓRIA DA ESPECIALISTA (fatos da VSL) -->
 <section>
   <div class="wrap">
-    <img class="foto-sirlei" src="assets/sirlei.jpg" alt="Sirlei Benetti" loading="lazy">
+    <img class="foto-sirlei" src="../assets/sirlei.jpg" alt="Sirlei Benetti" loading="lazy">
     <h2 style="text-align:left;margin-top:26px">Prazer, eu sou a Sirlei.</h2>
     <p class="cargo">Comunicadora, palestrante e autora de dois livros best-sellers, entre eles <i>Você Nasceu Pra Comunicar</i></p>
     <p>Foram quase duas décadas na televisão e no rádio. Apresentei telejornais, programas ao vivo, comandei redação e liderei equipes. Eu sabia falar diante de uma câmera.</p>
@@ -311,6 +310,7 @@ footer{padding:30px 0 44px;text-align:center;font-size:12px;color:var(--suave);b
 <footer>
   <div class="wrap">A Chave da Comunicação · Sirlei Benetti · Todos os direitos reservados</div>
 </footer>
+</div>
 
 <script>
 /* Repassa os parâmetros da URL (utm_*, src, fbclid...) para o link do checkout */
@@ -325,6 +325,42 @@ footer{padding:30px 0 44px;text-align:center;font-size:12px;color:var(--suave);b
 document.querySelectorAll('a.cta').forEach(function(a){
   a.addEventListener('click', function(){ if (window.fbq) fbq('track', 'InitiateCheckout', {value: 297, currency: 'BRL'}); });
 });
+</script>
+
+<script>
+/* ==================================================================
+   ABRE A PÁGINA NO PITCH DE CADA LEAD (teste A/B da VTurb)
+   Quando o player carrega, ele assume o ID do vídeo sorteado (vid-XXXX).
+   A página lê esse ID e mostra tudo o que tem class="esconder" no pitch.
+   Tempos = início do botão "GARANTA SUA VAGA AGORA!" de cada vídeo.
+   Se trocar os vídeos ou os tempos, ajuste só esta tabela.
+   ================================================================== */
+var PITCH_POR_VIDEO = {
+  "6b0e15457d84ea944bb2e05f": 975,  // LEAD1  (16:15)
+  "6b0e157c7b838cb16c266f4e": 900,  // LEAD2  (15:00)
+  "6b0e1501e7e75b7d381a7a89": 900,  // LEAD3  (15:00)
+  "6b0e14d53af445709b9fae79": 920   // LEAD4  (15:20)
+};
+var PITCH_PADRAO = 975;  // se aparecer um vídeo fora da lista, abre no pitch mais tardio
+var SELETOR = ".esconder";
+
+(function(){
+  /* Para conferir a página inteira sem esperar o vídeo: abra com ?abrir=1 */
+  if (/[?&]abrir=1/.test(location.search)) {
+    document.querySelectorAll(SELETOR).forEach(function(e){ e.style.display = "block"; });
+    return;
+  }
+  var tentativas = 0;
+  var t = setInterval(function(){
+    var p = document.querySelector("vturb-smartplayer");
+    if (++tentativas > 120) { clearInterval(t); return; }          // desiste após ~60s
+    if (!p || !/^vid-/.test(p.id) || typeof p.displayHiddenElements !== "function") return;
+    clearInterval(t);
+    var id = p.id.replace(/^vid-/, "");
+    var segundos = PITCH_POR_VIDEO.hasOwnProperty(id) ? PITCH_POR_VIDEO[id] : PITCH_PADRAO;
+    p.displayHiddenElements(segundos, [SELETOR], { persist: true });
+  }, 500);
+})();
 </script>
 
 </body>

@@ -71,15 +71,28 @@ ul.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
 ul.checks li{position:relative;padding-left:36px}
 ul.checks li:before{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--acc-suave) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
 
-/* identificação */
-.ident{display:grid;gap:12px;margin-top:22px}
-.ident div{background:var(--bg);border:1px solid var(--linha);border-radius:16px;padding:16px 18px 16px 52px;position:relative;box-shadow:0 4px 14px -8px rgba(20,30,60,.15)}
-.ident div:before{content:"";position:absolute;left:16px;top:16px;width:24px;height:24px;border-radius:50%;background:var(--pri) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
+/* benefícios em caixas */
+.beneficios{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.ben{background:#fff;border-radius:20px;padding:20px 16px;border:1px solid var(--linha);box-shadow:0 10px 24px -16px rgba(20,30,60,.35)}
+.ben .ic{width:44px;height:44px;border-radius:14px;background:var(--pri);color:var(--acc);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.ben .ic svg{width:22px;height:22px}
+.ben h3{font-size:16px;margin:0 0 6px;color:var(--pri)}
+.ben p{margin:0;font-size:14px;line-height:1.5;color:var(--suave)}
+.fecho{text-align:center;margin:24px auto 0;max-width:480px}
+.fecho b{color:var(--pri)}
+
+/* identificação: painel único */
+.ident{background:#fff;border-radius:24px;margin-top:24px;padding:6px 20px;box-shadow:0 16px 36px -20px rgba(20,30,60,.35);border:1px solid var(--linha)}
+.ident div{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--linha)}
+.ident div:last-child{border-bottom:0}
+.ident .num{flex:0 0 auto;font-family:Poppins,Inter,sans-serif;font-weight:800;font-size:15px;color:var(--acc);background:var(--pri);width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ident p{margin:0;font-size:16px;line-height:1.5}
+.ident b{color:var(--pri)}
 
 /* carrossel */
-.carrossel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 14px;margin-top:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.carrossel{display:flex;gap:12px;margin-left:-20px!important;margin-right:-20px!important;padding-left:20px!important;padding-right:20px!important;scroll-padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 14px;margin-top:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .carrossel::-webkit-scrollbar{display:none}
-.carrossel img{flex:0 0 74%;max-width:300px;scroll-snap-align:center;border-radius:18px;border:1px solid var(--linha);background:#fff;box-shadow:0 8px 20px -10px rgba(20,30,60,.25)}
+.carrossel img{flex:0 0 86%;width:86%;min-width:0;height:auto;max-width:420px;scroll-snap-align:start;border-radius:18px;border:1px solid var(--linha);background:#fff;box-shadow:0 8px 20px -10px rgba(20,30,60,.25)}
 
 /* história */
 .foto-sirlei{width:100%;border-radius:22px;max-height:560px;object-fit:cover;object-position:top;box-shadow:0 18px 40px -16px rgba(20,30,60,.4)}
@@ -125,13 +138,18 @@ details p{margin:0 0 18px;color:var(--suave)}
 
 footer{padding:30px 0 44px;text-align:center;font-size:12px;color:var(--suave);background:var(--bg-2)}
 
+@media (max-width:380px){.beneficios{grid-template-columns:1fr}}
 @media (min-width:768px){
+  .carrossel{display:grid;grid-template-columns:1fr 1fr;gap:18px;overflow:visible;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+  .carrossel img{width:100%;max-width:none}
+  .arraste{display:none}
   body{font-size:18px}
+  .ben{padding:24px 22px}
+  .ben p{font-size:15px}
   h1{font-size:38px}
   h2{font-size:32px}
   .wrap{max-width:760px}
   .lista.duas{grid-template-columns:1fr 1fr}
-  .carrossel img{flex-basis:30%}
   .garantia{flex-direction:row;text-align:left;padding:32px}
   .oferta .valor{font-size:46px}
 }
@@ -171,13 +189,13 @@ footer{padding:30px 0 44px;text-align:center;font-size:12px;color:var(--suave);b
   <div class="wrap">
     <h2>Faça o seu valor ser <em>visto, reconhecido e pago</em></h2>
     <p class="center muted">Para quem é competente, entrega resultado, mas sente que vale mais do que ganha.</p>
-    <ul class="checks">
-      <li>Coloque a sua ideia na mesa na próxima reunião, sem pedir licença, e saia de lá com todo mundo sabendo que a ideia foi sua.</li>
-      <li>Chegue à conversa de aumento ou de promoção sabendo exatamente o que dizer.</li>
-      <li>Responda "quanto custa?" com calma, sem se desculpar e sem dar desconto antes de o cliente pedir.</li>
-      <li>Grave o vídeo que você adia há meses, e seja encontrado por quem precisa do seu trabalho.</li>
-      <li>Tudo isso sem virar outra pessoa: é, finalmente, ser visto e pago por quem você já é.</li>
-    </ul>
+    <div class="beneficios">
+      <div class="ben"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Nas reuniões</h3><p>Coloque a sua ideia na mesa sem pedir licença, e saia com todo mundo sabendo que a ideia foi sua.</p></div>
+      <div class="ben"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><h3>No aumento e na promoção</h3><p>Chegue a essa conversa sabendo exatamente o que dizer, e saia com o que foi buscar.</p></div>
+      <div class="ben"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Com clientes</h3><p>Responda "quanto custa?" com calma, sem se desculpar e sem dar desconto antes de pedirem.</p></div>
+      <div class="ben"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div><h3>Nas redes</h3><p>Grave o vídeo que você adia há meses, e seja encontrado por quem precisa do seu trabalho.</p></div>
+    </div>
+    <p class="fecho">Tudo isso sem virar outra pessoa. É, finalmente, <b>ser visto e pago por quem você já é.</b></p>
     <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero destravar o meu valor →<small>12x de R$ 30,54 · acesso imediato</small></a>
   </div>
 </section>
@@ -192,20 +210,20 @@ footer{padding:30px 0 44px;text-align:center;font-size:12px;color:var(--suave);b
       <img src="../assets/print-3.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
       <img src="../assets/print-4.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
     </div>
-    <p class="center muted" style="font-size:13px;margin-top:8px">Arraste para o lado →</p>
+    <p class="center muted arraste" style="font-size:13px;margin-top:8px">Arraste para o lado →</p>
   </div>
 </section>
 
 <!-- 4. IDENTIFICAÇÃO -->
 <section class="claro">
   <div class="wrap">
-    <h2 style="text-align:left">Se você se reconhece em pelo menos uma destas situações, a Chave da Comunicação foi feita para você:</h2>
+    <h2>A Chave da Comunicação é <em>para você</em> que:</h2>
     <div class="ident">
-      <div>Você entrega resultado, mas vê pessoas menos preparadas sendo promovidas no seu lugar.</div>
-      <div>Trabalha por conta própria ou tem um negócio, e sabe que poderia cobrar e vender mais, mas trava na hora de mostrar o seu trabalho.</div>
-      <div>Tem a melhor ideia da sala, mas fica em silêncio na reunião, e depois alguém fala e leva o crédito.</div>
-      <div>Sai de conversas importantes pensando: "era isso que eu deveria ter falado".</div>
-      <div>Já fez curso de oratória, aprendeu técnica, e continua travando na hora que vale.</div>
+      <div><span class="num">01</span><p>Entrega resultado, mas vê pessoas <b>menos preparadas sendo promovidas</b> no seu lugar.</p></div>
+      <div><span class="num">02</span><p>Trabalha por conta própria ou tem um negócio, e sabe que <b>poderia cobrar e vender mais</b>, mas trava na hora de mostrar o seu trabalho.</p></div>
+      <div><span class="num">03</span><p>Tem a melhor ideia da sala, mas fica em silêncio, e depois <b>alguém fala e leva o crédito</b>.</p></div>
+      <div><span class="num">04</span><p>Sai de conversas importantes pensando: <b>"era isso que eu deveria ter falado"</b>.</p></div>
+      <div><span class="num">05</span><p>Já fez curso de oratória, aprendeu técnica, e <b>continua travando na hora que vale</b>.</p></div>
     </div>
   </div>
 </section>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Chave da Comunicação | Sirlei Benetti</title>
+<meta name="description" content="Assista ao vídeo e descubra por que quem cresce na carreira quase nunca é quem tem mais competência.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     PIXEL / RASTREAMENTO
+     Cole aqui o Pixel da Meta (e UTMify, GTM etc.), se usar.
+     ============================================================ -->
+
+<style>
+:root{
+  --vinho:#642b38; --vinho-escuro:#4a1f29; --bege:#ede8df; --bege-claro:#f7f4ef;
+  --texto:#2b2b2b; --texto-suave:#5c5652; --linha:#ddd5c8;
+  --cta:#1e8e4e; --cta-hover:#187640; --branco:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bege);color:var(--texto);font-family:Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+img{max-width:100%;display:block}
+.wrap{max-width:620px;margin:0 auto;padding:0 18px}
+section{padding:44px 0}
+h1,h2,h3{line-height:1.25;margin:0 0 14px}
+h1{font-size:27px;font-weight:400;text-align:center}
+h1 b{color:var(--vinho);font-weight:700}
+h2{font-size:25px;text-align:center;font-weight:700}
+h2 em{font-style:normal;color:var(--vinho)}
+.kicker{display:block;text-align:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--vinho);font-weight:700;margin-bottom:10px}
+.center{text-align:center}
+.muted{color:var(--texto-suave)}
+.topo{padding:22px 0 10px}
+.topo .sub{text-align:center;font-weight:700;font-size:15px;margin:10px 0 18px}
+.topo .comp{text-align:center;font-size:16px;margin:-4px 0 0}
+.video{max-width:400px;margin:0 auto}
+.video-placeholder{aspect-ratio:9/16;background:#222;color:#bbb;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:14px;border-radius:6px}
+
+/* bloco que fica escondido até o pitch (página de tráfego) */
+.esconder{display:none}
+
+/* CTA */
+.cta{display:block;width:100%;max-width:460px;margin:22px auto 0;background:var(--cta);color:#fff;text-decoration:none;text-align:center;
+  font-weight:900;font-size:18px;letter-spacing:.02em;padding:19px 16px;border-radius:8px;box-shadow:0 4px 0 #136136;text-transform:uppercase;transition:background .15s}
+.cta:hover{background:var(--cta-hover)}
+.cta small{display:block;font-weight:500;font-size:12px;text-transform:none;letter-spacing:0;opacity:.95;margin-top:4px}
+.selos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 0 0;font-size:13px;color:var(--texto-suave)}
+.selos span:before{content:"✓ ";color:var(--cta);font-weight:700}
+
+/* preço */
+.preco-box{background:var(--branco);border:2px solid var(--vinho);border-radius:12px;padding:26px 18px;text-align:center}
+.preco-box .de{color:var(--texto-suave);font-size:15px}
+.preco-box .parc{font-size:15px;margin-top:6px}
+.preco-box .valor{font-size:44px;font-weight:900;color:var(--vinho);line-height:1.1}
+.preco-box .vista{font-size:15px;color:var(--texto-suave)}
+
+/* entregáveis */
+.lista{display:grid;gap:12px;margin-top:22px}
+.item{background:var(--branco);border-radius:10px;padding:18px;border-left:4px solid var(--vinho)}
+.item .n{font-size:12px;font-weight:700;color:var(--vinho);letter-spacing:.12em}
+.item h3{font-size:18px;margin:4px 0 6px}
+.item p{margin:0;font-size:15.5px;color:var(--texto-suave)}
+.item .tag{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--vinho)}
+.claro{background:var(--bege-claro)}
+.vinho{background:var(--vinho);color:#fff}
+.vinho h2,.vinho h2 em{color:#fff}
+.vinho .kicker{color:#e9cfd5}
+
+/* empilhamento */
+.stack{background:var(--branco);border-radius:12px;padding:8px 18px;margin-top:20px;color:var(--texto)}
+.stack div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:15.5px}
+.stack div:last-child{border-bottom:0;font-weight:700}
+.stack div span:last-child{white-space:nowrap;font-weight:700;color:var(--vinho)}
+.hoje{text-align:center;margin-top:18px;font-size:18px}
+.hoje b{font-size:26px}
+
+/* garantia */
+.garantia{display:flex;gap:18px;align-items:center}
+.garantia img{width:120px;flex:0 0 120px}
+.garantia h2{text-align:left}
+
+/* autoridade */
+.sirlei{display:grid;gap:18px}
+.sirlei img.foto{border-radius:12px;max-height:520px;object-fit:cover;width:100%}
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.numeros div{background:var(--branco);border-radius:10px;padding:14px;text-align:center}
+.numeros b{display:block;font-size:26px;color:var(--vinho);font-weight:900}
+.numeros span{font-size:13px;color:var(--texto-suave)}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.fotos img{border-radius:8px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.fotos img:first-child{grid-column:1/-1}
+
+/* prova */
+.prints{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.prints img{border-radius:10px;background:#fff;border:1px solid var(--linha)}
+
+/* faq */
+details{background:var(--branco);border-radius:10px;padding:0 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;position:relative;padding-right:26px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;top:12px;font-size:22px;color:var(--vinho)}
+details[open] summary:after{content:"−"}
+details p{margin:0 0 16px;color:var(--texto-suave)}
+
+footer{padding:26px 0 40px;text-align:center;font-size:12px;color:var(--texto-suave)}
+
+@media (min-width:768px){
+  body{font-size:18px}
+  h1{font-size:34px}
+  h2{font-size:30px}
+  .wrap{max-width:760px}
+  .lista.duas{grid-template-columns:1fr 1fr}
+  .sirlei{grid-template-columns:300px 1fr;align-items:start}
+  .prints{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOPO (PÁGINA ABERTA: bio, orgânico e remarketing) ============
+     Use o parâmetro src na URL para separar as origens na VTurb e no checkout:
+     aberta.html?src=bio | ?src=organico | ?src=remarketing -->
+<header class="topo">
+  <div class="wrap">
+    <h1>Por que quem <b>cresce na carreira</b> quase nunca é quem tem <b>mais competência</b>?</h1>
+    <p class="comp">Assista ao vídeo e descubra o que essas pessoas fazem de diferente, e como fazer o mesmo já na sua próxima reunião.</p>
+    <p class="sub">Não tem a ver com curso de oratória, decorar técnicas ou virar outra pessoa.</p>
+    <div class="video">
+      <!-- ============================================================
+           COLE AQUI O EMBED DA VSL DA PÁGINA ABERTA (arquivo separado na VTurb, fora do teste A/B)
+           ============================================================ -->
+      <div class="video-placeholder">Cole aqui o embed da VSL da página aberta</div>
+    </div>
+  </div>
+</header>
+
+<!-- 1. PRIMEIRO ELEMENTO APÓS O PITCH: CTA + PREÇO -->
+<section style="padding-top:26px">
+  <div class="wrap">
+    <div class="preco-box">
+      <div class="de">Tudo o que a Sirlei mostrou no vídeo soma quase R$ 2.200</div>
+      <div class="parc">Hoje, por apenas</div>
+      <div class="valor">12x de R$ 30,54</div>
+      <div class="vista">ou R$ 297 à vista</div>
+      <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero entrar na Chave da Comunicação<small>12x de R$ 30,54 · acesso imediato</small></a>
+      <div class="selos"><span>Acesso imediato</span><span>1 ano de acesso</span><span>7 dias de garantia</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. O QUE VOCÊ RECEBE -->
+<section class="claro">
+  <div class="wrap">
+    <span class="kicker">O que você recebe</span>
+    <h2>A <em>Ordem da Comunicação</em> completa, em 4 etapas</h2>
+    <p class="center muted">Do desbloqueio à presença, de dentro para fora. Para você parar de travar nas situações que valem dinheiro e colocar o seu valor na mesa já na sua próxima reunião, negociação ou vídeo.</p>
+    <div class="lista duas">
+      <div class="item"><div class="n">ETAPA 01</div><h3>O Desbloqueio do Freio de Mão</h3><p>Você identifica o que te trava (o medo do julgamento, a necessidade de aprovação) e aprende a não deixar isso decidir por você na hora H.</p></div>
+      <div class="item"><div class="n">ETAPA 02</div><h3>O Mapa da Clareza</h3><p>Um jeito simples de organizar o pensamento em poucos minutos antes de qualquer conversa importante, para ir direto ao ponto.</p></div>
+      <div class="item"><div class="n">ETAPA 03</div><h3>As Estruturas de Valor</h3><p>Como transformar o que você pensa numa mensagem que o outro entende e valoriza: apresentar um projeto, pedir um aumento, defender o seu preço.</p></div>
+      <div class="item"><div class="n">ETAPA 04</div><h3>A Presença que Convence</h3><p>Voz, olhar, postura, ritmo e pausas, colocados por último, como devem ser.</p></div>
+    </div>
+    <p class="center muted" style="margin-top:18px">Aulas objetivas. Você assiste no seu tempo e aplica na próxima conversa.</p>
+  </div>
+</section>
+
+<!-- 3. BÔNUS -->
+<section>
+  <div class="wrap">
+    <span class="kicker">Bônus</span>
+    <h2>E você ainda recebe <em>4 bônus</em></h2>
+    <div class="lista">
+      <div class="item"><div class="n">BÔNUS 01</div><h3>Exercícios de Desbloqueio de 5 Minutos</h3><p>Para os minutos antes de uma reunião, entrevista ou gravação, quando o nervosismo chega.</p></div>
+      <div class="item"><div class="n">BÔNUS 02</div><h3>Roteiros Prontos para as Conversas que Valem Dinheiro</h3><p>Pedir aumento, apresentar um projeto, defender o seu preço. Você nunca mais começa da página em branco.</p></div>
+      <div class="item"><div class="n">BÔNUS 03</div><h3>Treinamento de Presença e Impacto</h3><p>Voz, postura, olhar e ritmo, para entregar à altura do que você tem para dizer.</p></div>
+      <div class="item"><div class="n">BÔNUS 04</div><h3>Do Silêncio ao Story… e do Story ao Reel</h3><p>Depois de destravar, o mercado precisa saber que você existe. O método que a Sirlei usa para transformar a rotina em 3 stories por dia, e uma experiência em um reel, sem inventar conteúdo.</p><span class="tag">Valor: R$ 197</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. EMPILHAMENTO + CTA -->
+<section class="vinho">
+  <div class="wrap">
+    <span class="kicker">Recapitulando</span>
+    <h2>Tudo o que você leva hoje</h2>
+    <div class="stack">
+      <div><span>Treinamento A Chave da Comunicação</span><span>R$ 1.500</span></div>
+      <div><span>Bônus 1, 2 e 3</span><span>+ de R$ 500</span></div>
+      <div><span>Bônus 4: Do Silêncio ao Story… e do Story ao Reel</span><span>R$ 197</span></div>
+      <div><span>1 ano de acesso</span><span>incluso</span></div>
+      <div><span>Tudo isso soma</span><span>quase R$ 2.200</span></div>
+    </div>
+    <p class="hoje">Hoje: <b>12x de R$ 30,54</b><br>ou R$ 297 à vista</p>
+    <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero entrar na Chave da Comunicação<small>12x de R$ 30,54 · acesso imediato</small></a>
+  </div>
+</section>
+
+<!-- 5. GARANTIA -->
+<section>
+  <div class="wrap">
+    <div class="garantia">
+      <img src="assets/selo-garantia.png" alt="Selo de 7 dias de garantia incondicional" width="120" height="120" loading="lazy">
+      <div>
+        <h2>Seu risco é zero</h2>
+        <p style="margin:0">Você tem <b>7 dias de garantia incondicional</b>. Entre, assista, conheça o método. Se em até 7 dias sentir que não é para você, é só pedir o reembolso e você recebe 100% do seu dinheiro de volta, sem perguntas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. QUEM É SIRLEI -->
+<section class="claro">
+  <div class="wrap">
+    <span class="kicker">Com quem você vai aprender</span>
+    <div class="sirlei">
+      <img class="foto" src="assets/sirlei.jpg" alt="Sirlei Benetti" loading="lazy">
+      <div>
+        <h2 style="text-align:left">Sirlei Benetti</h2>
+        <p class="muted" style="margin-top:-8px;font-size:14px;letter-spacing:.08em">PALESTRANTE · MENTORA · ESCRITORA</p>
+        <p>Comunicadora por formação, com quase 20 anos de rádio e televisão, falando ao vivo para milhares de pessoas. E, mesmo assim, já sentiu o freio de mão puxar quando saiu da TV e precisou recomeçar.</p>
+        <p>Foi dessa experiência, somada aos palcos, à mentoria e ao trabalho com empresas, que nasceu a Ordem da Comunicação.</p>
+        <div class="numeros">
+          <div><b>+250 mil</b><span>pessoas impactadas em palestras e treinamentos</span></div>
+          <div><b>+200</b><span>empresas atendidas</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fotos">
+      <img src="assets/palco-1.jpg" alt="Sirlei Benetti em palestra" loading="lazy">
+      <img src="assets/palco-2.jpg" alt="Sirlei Benetti no palco" loading="lazy">
+      <img src="assets/palco-3.jpg" alt="Sirlei Benetti com o público" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 7. PROVA (mensagens reais sobre as palestras; trocar por depoimentos de alunos quando houver) -->
+<section>
+  <div class="wrap">
+    <span class="kicker">Prova social</span>
+    <h2>O que as pessoas dizem depois de uma <em>palestra da Sirlei</em></h2>
+    <div class="prints">
+      <img src="assets/print-1.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
+      <img src="assets/print-2.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
+      <img src="assets/print-3.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
+      <img src="assets/print-4.jpg" alt="Mensagens de participantes das palestras" loading="lazy">
+    </div>
+    <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero entrar na Chave da Comunicação<small>12x de R$ 30,54 · acesso imediato</small></a>
+  </div>
+</section>
+
+<!-- 8. FAQ (as duas primeiras são as dúvidas que o método indica como mais clicadas) -->
+<section class="claro">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Quando eu recebo o acesso?</summary><p>Na hora. Assim que o pagamento é aprovado, o acesso chega no seu e-mail.</p></details>
+    <details><summary>Por quanto tempo tenho acesso?</summary><p>1 ano completo, para ver e rever quantas vezes quiser.</p></details>
+    <details><summary>Preciso já falar bem?</summary><p>Não. O treinamento foi feito justamente para quem trava.</p></details>
+    <details><summary>Serve para a minha profissão?</summary><p>Se o seu trabalho depende de reunião, negociação, venda, liderança ou vídeo, serve.</p></details>
+    <details><summary>Em quanto tempo vejo resultado?</summary><p>Os exercícios de desbloqueio você aplica já na próxima conversa importante.</p></details>
+    <details><summary>E se não for para mim?</summary><p>Você tem 7 dias de garantia incondicional. Pede o reembolso e recebe 100% de volta.</p></details>
+  </div>
+</section>
+
+<!-- 9. FECHAMENTO -->
+<section class="vinho">
+  <div class="wrap center">
+    <h2>O seu conhecimento está aí.<br>O seu valor está aí.</h2>
+    <p>Só falta soltar o freio de mão.</p>
+    <a class="cta" href="https://payfast.greenn.com.br/185305/offer/9IaGha">Quero entrar na Chave da Comunicação<small>12x de R$ 30,54 · acesso imediato</small></a>
+    <div class="selos" style="color:#e9cfd5"><span>Acesso imediato</span><span>1 ano de acesso</span><span>7 dias de garantia</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© Sirlei Benetti · A Chave da Comunicação · Todos os direitos reservados</div>
+</footer>
+
+<script>
+/* Repassa os parâmetros da URL (utm_*, src, fbclid...) para o link do checkout */
+(function(){
+  var q = location.search.replace(/^\?/, "");
+  if(!q) return;
+  document.querySelectorAll('a.cta').forEach(function(a){
+    a.href += (a.href.indexOf('?') > -1 ? '&' : '?') + q;
+  });
+})();
+</script>
+
+</body>
+</html>

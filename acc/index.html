@@ -140,7 +140,7 @@ footer{padding:30px 0 44px;text-align:center;font-size:12px;color:var(--suave);b
 
 @media (max-width:380px){.beneficios{grid-template-columns:1fr}}
 @media (min-width:768px){
-  .carrossel{display:grid;grid-template-columns:1fr 1fr;gap:18px;overflow:visible;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+  .carrossel{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:min(1120px,94vw);position:relative;left:50%;transform:translateX(-50%);overflow:visible;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
   .carrossel img{width:100%;max-width:none}
   .arraste{display:none}
   body{font-size:18px}

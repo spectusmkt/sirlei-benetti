@@ -81,6 +81,14 @@ ul.checks li:before{content:"";position:absolute;left:0;top:2px;width:24px;heigh
 .fecho{text-align:center;margin:24px auto 0;max-width:480px}
 .fecho b{color:var(--pri)}
 
+/* identificação em fundo escuro */
+.sec-ident{background:radial-gradient(120% 80% at 50% 0%,#1f3a6b 0%,var(--pri) 55%,var(--pri-2) 100%)}
+.sec-ident h2 em{color:var(--acc)}
+.sec-ident .ident{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);box-shadow:none;backdrop-filter:blur(2px)}
+.sec-ident .ident div{border-bottom-color:rgba(255,255,255,.12)}
+.sec-ident .ident .num{background:var(--acc);color:var(--pri)}
+.sec-ident .ident p{color:rgba(255,255,255,.82)}
+.sec-ident .ident b{color:#fff}
 /* identificação: painel único */
 .ident{background:#fff;border-radius:24px;margin-top:24px;padding:6px 20px;box-shadow:0 16px 36px -20px rgba(20,30,60,.35);border:1px solid var(--linha)}
 .ident div{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--linha)}
@@ -215,8 +223,8 @@ footer{padding:30px 0 44px;text-align:center;font-size:12px;color:var(--suave);b
   </div>
 </section>
 
-<!-- 4. IDENTIFICAÇÃO -->
-<section class="claro">
+<!-- 4. IDENTIFICAÇÃO (seção escura para dar destaque) -->
+<section class="escuro sec-ident">
   <div class="wrap">
     <h2>A Chave da Comunicação é <em>para você</em> que:</h2>
     <div class="ident">

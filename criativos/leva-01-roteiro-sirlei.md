@@ -25,7 +25,7 @@ Eu gravei um vídeo explicando por que isso acontece com tanta gente competente�
 e o que fazer para o seu valor aparecer já na próxima conversa importante.
 Ele está aqui embaixo.
 Toca em "Saiba mais" e assiste.
-CC_VID_033
+CC_VID_032_V2
 Esse homem passou décadas sendo conhecido por uma parte pequena do que ele sabe fazer.
 Esse é [nome do pintor], de Teresina, no Piauí.
 Ele começou a tocar ainda aos 19 anos.
@@ -51,7 +51,7 @@ Eu gravei um vídeo explicando por que isso acontece com tanta gente competente�
 e o que fazer para o seu valor aparecer já na próxima conversa importante.
 Ele está aqui embaixo.
 Toca em "Saiba mais" e assiste.
-CC_VID_034
+CC_VID_033
 Uma prefeitura cometeu um erro de português no meio da rua…
 e é claro que todo mundo percebeu.
 Foi em Guaíra, no Paraná.
@@ -74,7 +74,7 @@ Sabe o que é mais urgente aqui?
 Se você quer parar de esconder o que você sabe,
 eu gravei um vídeo para você.
 Toca em "Saiba mais" e assiste até o final.
-CC_VID_035
+CC_VID_034
 Tem um hábito que certamente está deixando a sua comunicação insegura.
 E eu vou te mostrar agora que hábito é esse.
 Presta atenção nessa frase:
@@ -95,7 +95,7 @@ Eu gravei um vídeo explicando por que isso acontece com tanta gente competente�
 e o que fazer para o seu valor aparecer já na próxima conversa importante.
 Ele está aqui embaixo.
 Toca em "Saiba mais" e assiste.
-CC_VID_036
+CC_VID_034_V2
 Se você costuma começar uma ideia com "eu acho que", presta atenção nisso.
 Presta atenção nessa frase:
 "Eu acho que… eu não sei se vocês vão concordar, mas eu queria dar uma sugestão."
@@ -115,7 +115,7 @@ Eu gravei um vídeo explicando por que isso acontece com tanta gente competente�
 e o que fazer para o seu valor aparecer já na próxima conversa importante.
 Ele está aqui embaixo.
 Toca em "Saiba mais" e assiste.
-CC_VID_037
+CC_VID_035
 Olha como a maioria das pessoas responde quando um cliente pergunta o preço.
 Presta atenção nessa resposta:
 "Então… é 500 reais, mas, se ficar pesado, a gente vê, tá? Eu faço um descontinho."
@@ -135,7 +135,7 @@ Eu gravei um vídeo explicando por que isso acontece com tanta gente competente�
 e o que fazer para o seu valor aparecer já na próxima conversa importante.
 Ele está aqui embaixo.
 Toca em "Saiba mais" e assiste.
-CC_VID_038
+CC_VID_035_V2
 O cliente perguntou "quanto custa?"… e você deu desconto antes de ele pedir.
 Presta atenção nessa resposta:
 "Então… é 500 reais, mas, se ficar pesado, a gente vê, tá? Eu faço um descontinho."
@@ -155,7 +155,7 @@ Eu gravei um vídeo explicando por que isso acontece com tanta gente competente�
 e o que fazer para o seu valor aparecer já na próxima conversa importante.
 Ele está aqui embaixo.
 Toca em "Saiba mais" e assiste.
-CC_VID_039
+CC_VID_036
 Ela passou quase 20 anos falando ao vivo na televisão…
 e depois ficou um ano e meio sem conseguir gravar um vídeo para o próprio Instagram.
 Apresentou telejornal.
@@ -180,7 +180,7 @@ Eu gravei um vídeo explicando por que isso acontece com tanta gente competente�
 e o que fazer para o seu valor aparecer já na próxima conversa importante.
 Ele está aqui embaixo.
 Toca em "Saiba mais" e assiste.
-CC_VID_040
+CC_VID_036_V2
 Essa é a história de uma apresentadora de TV que travou na frente do celular.
 Apresentou telejornal.
 Comandou redação.
@@ -204,7 +204,7 @@ Eu gravei um vídeo explicando por que isso acontece com tanta gente competente�
 e o que fazer para o seu valor aparecer já na próxima conversa importante.
 Ele está aqui embaixo.
 Toca em "Saiba mais" e assiste.
-CC_VID_041
+CC_VID_037
 Essas são as mensagens que eu mais recebo.
 E eu tenho certeza de que uma delas podia ter sido escrita por você.
 [mensagem real 1]
@@ -224,7 +224,7 @@ E dá para aprender a não deixar ele decidir por você.
 Se você quer parar de esconder o que você sabe,
 eu gravei um vídeo para você.
 Toca em "Saiba mais" e assiste até o final.
-CC_VID_042
+CC_VID_038
 Por que a resposta perfeita sempre aparece no banho…
 e nunca na reunião?
 A reunião acaba.
@@ -239,7 +239,7 @@ O problema aconteceu antes de a primeira palavra sair.
 Naquele segundo em que você pensou:
 "será que vão me julgar? Melhor ficar quieto."
 Toca aqui embaixo e assiste o vídeo que eu gravei para você.
-CC_VID_043
+CC_VID_038_V2
 Você também sai de uma conversa importante pensando: "era isso que eu deveria ter falado"?
 A reunião acaba.
 Você entra no carro…
@@ -253,7 +253,7 @@ O problema aconteceu antes de a primeira palavra sair.
 Naquele segundo em que você pensou:
 "será que vão me julgar? Melhor ficar quieto."
 Toca aqui embaixo e assiste o vídeo que eu gravei para você.
-CC_VID_044
+CC_VID_039
 Duas lojas vendem exatamente o mesmo produto.
 Só uma delas vende.
 Uma tem a vitrine iluminada.
@@ -271,7 +271,7 @@ Eu gravei um vídeo explicando por que isso acontece com tanta gente competente�
 e o que fazer para o seu valor aparecer já na próxima conversa importante.
 Ele está aqui embaixo.
 Toca em "Saiba mais" e assiste.
-CC_VID_045
+CC_VID_039_V2
 Quem é promovido na sua empresa nem sempre é quem sabe mais.
 E existe uma pesquisa sobre isso.
 Pensa em duas lojas que vendem exatamente o mesmo produto.
@@ -290,7 +290,7 @@ Eu gravei um vídeo explicando por que isso acontece com tanta gente competente�
 e o que fazer para o seu valor aparecer já na próxima conversa importante.
 Ele está aqui embaixo.
 Toca em "Saiba mais" e assiste.
-CC_VID_046
+CC_VID_040
 Todo mundo aplaude o palco.
 Mas quase ninguém vê o bastidor.
 E, se você é uma pessoa competente,
@@ -308,13 +308,13 @@ Eu gravei um vídeo explicando por que isso acontece com tanta gente competente�
 e o que fazer para o seu valor aparecer já na próxima conversa importante.
 Ele está aqui embaixo.
 Toca em "Saiba mais" e assiste.
-CC_VID_047
+CC_VID_041
 Se você entrega resultado, mas vê gente menos preparada crescendo no seu lugar…
 Isso não é falta de competência.
 É que o seu valor não está sendo visto.
 E isso tem jeito.
 Toca aqui embaixo e assiste o vídeo que eu gravei para você.
-CC_VID_048
+CC_VID_041_V2
 Você já teve a melhor ideia da sala e ficou quieto?
 Isso não é falta de competência.
 É que o seu valor não está sendo visto.

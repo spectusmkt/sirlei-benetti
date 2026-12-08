@@ -369,3 +369,27 @@ A chamada leva para a VSL e **não cria objeção nem medo de errar** (sem "pra 
 - **Na validação, o que importa é formato + corpo que vendem.** Retenção de gancho mediana com venda é ótimo sinal; gancho se melhora depois.
 - **Depois da 1ª semana:** reunião de criativos com o vencedor (assistir 20 vezes em silêncio, cada um anota da sua área). Com 1 a 3 corpos validados, a leva seguinte vira **manutenção**: 6 corpos × 3–5 ganchos, e o vencedor ganha outras roupagens.
 - **Se um criativo vencer com outra metáfora** (vitrine, esconder, bastidor), ele vira candidato a **nova lead da VSL**.
+
+## 8. Nomes dos criativos (roteiro limpo da Sirlei)
+
+Cada variação de gancho virou um criativo com nome próprio no roteiro que vai para a Sirlei (`leva-01-roteiro-sirlei.md` e Google Doc):
+
+| Nome | Criativo | Gancho |
+|---|---|---|
+| CC_VID_032 | C01 pintor | 1 |
+| CC_VID_033 | C01 pintor | 2 |
+| CC_VID_034 | C02 placa DEGAVAR | 1 |
+| CC_VID_035 | C03 "Eu acho que…" | 1 |
+| CC_VID_036 | C03 "Eu acho que…" | 2 |
+| CC_VID_037 | C04 "Quanto custa?" | 1 |
+| CC_VID_038 | C04 "Quanto custa?" | 2 |
+| CC_VID_039 | C05 apresentadora | 1 |
+| CC_VID_040 | C05 apresentadora | 2 |
+| CC_VID_041 | C06 mensagens | 1 |
+| CC_VID_042 | C07 resposta no banho | 1 |
+| CC_VID_043 | C07 resposta no banho | 2 |
+| CC_VID_044 | C08 vitrine | 1 |
+| CC_VID_045 | C08 vitrine | 2 (com a frase "Pensa em duas lojas…" para ligar ao corpo) |
+| CC_VID_046 | C09 palco e bastidor | 1 |
+| CC_VID_047 | C10 curto | 1 |
+| CC_VID_048 | C10 curto | 2 |

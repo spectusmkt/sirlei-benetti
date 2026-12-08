@@ -372,7 +372,7 @@ A chamada leva para a VSL e **não cria objeção nem medo de errar** (sem "pra 
 
 ## 8. Nomes dos criativos (roteiro limpo da Sirlei)
 
-Cada variação de gancho virou um criativo com nome próprio no roteiro que vai para a Sirlei (`leva-01-roteiro-sirlei.md` e Google Doc):
+No roteiro da Sirlei (`leva-01-roteiro-sirlei.md` e Google Doc), cada número traz os ganchos como VERSÃO 1 e VERSÃO 2, seguidos do texto comum. Na subida, a VERSÃO 2 vira o anúncio `_V2`. No C06 entraram mensagens de exemplo, com o aval do usuário:
 
 | Nome | Criativo | Gancho |
 |---|---|---|

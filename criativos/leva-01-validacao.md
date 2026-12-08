@@ -29,7 +29,7 @@ A leva passada não foi gravada porque **não tinha o jeito da Sirlei falar**. E
 | # | Formato | Sentimento buscado | Elementos do corpo | Duração | Gravar? |
 |---|---|---|---|---|---|
 | C01 | História real + ponte (pintor) | "Eu também escondo o que sei" | curiosidade, problema, inviabilização, promessa | ~1:30 | **Reaproveita reel** + chamada nova |
-| C02 | História real + ponte (placa DEGAVAR), versão curta | "Não preciso falar perfeito para começar" | curiosidade, problema (em 3ª pessoa), benefício | ~1:10 | **Reaproveita reel** (cortado) + chamada nova |
+| C02 | História real + ponte (placa DEGAVAR), versão curta | "Não preciso falar perfeito para começar; o que me trava é o medo do julgamento" | curiosidade, problema (em 3ª pessoa), benefício, spoiler do mecanismo | ~1:25 | **Reaproveita reel** (cortado) + chamada nova |
 | C03 | Demonstração frase A × B (reunião) | "Dá para mudar já na próxima reunião" | curiosidade, prova demonstrada, benefício | ~0:50 | **Reaproveita reel** + chamada nova |
 | C04 | Demonstração frase A × B ("quanto custa?") | "Posso defender o meu preço sem me desculpar" | problema, prova demonstrada, benefício | ~0:45 | Gravar |
 | C05 | A história da Sirlei contada como notícia | "Se aconteceu com ela, não é falta de capacidade minha" | curiosidade, autoridade, problema, spoiler do mecanismo | ~1:00 | Gravar |
@@ -88,8 +88,10 @@ A chamada leva para a VSL e **não cria objeção nem medo de errar** (sem "pra 
 
 ### C02 · A placa "DEGAVAR" (versão curta)
 - **Formato:** história real + ponte, tela dividida (foto da placa em cima, Sirlei na estante embaixo). Tarja: "UMA PREFEITURA COMETEU UM ERRO DE PORTUGUÊS NO MEIO DA RUA".
-- **Referência:** reel `DfxspyUBoG9` (2:30 → cortar para ~1:10)
+- **Referência:** reel `DfxspyUBoG9` (2:30 → cortar para ~1:25)
 - **Por que encurtar:** na validação o método manda testar corpos curtos e longos. A virada forte do reel é o problema em **terceira pessoa** ("recebo mensagens que dizem…"), que passa sem a pessoa se sentir atacada.
+- **Ajuste de alinhamento com a VSL:** o curso não ensina vocabulário. Por isso o corte **termina em "medo do julgamento"** (frase dela no próprio reel, ~2:02), que é o assunto da VSL, e não em "falar errado". Fica de fora o trecho "você precisa sim estudar, ampliar seu vocabulário", para não prometer o que o curso não entrega.
+- **Edição:** a frase original continua depois de "julgamento" com um trecho que a transcrição não pegou bem (~2:05). Cortar seco logo depois de "medo do julgamento" e entrar a chamada. Se o corte ficar estranho, ela regrava só essa frase junto com a chamada nova.
 
 **[GANCHO 1]** (original)
 > Uma prefeitura cometeu um erro de português no meio da rua…
@@ -105,8 +107,13 @@ A chamada leva para a VSL e **não cria objeção nem medo de errar** (sem "pra 
 > por causa daquilo que ainda precisam aprender.
 > [corte] Você não pode esperar falar perfeitamente para começar a falar.
 > O perfeito não existe.
+> [corte] Porque, enquanto você se cala por medo de errar,
+> deixa de apresentar suas ideias, de mostrar seu trabalho e de conquistar oportunidades.
 > Uma palavra errada você aprende a corrigir…
 > mas quem vai conhecer o seu valor se você nunca tiver coragem de falar?
+> [corte] Sabe o que é mais urgente aqui?
+> É a mudança de mentalidade… somada à quebra do medo do julgamento.
+> [corte seco logo depois de "julgamento"]
 
 **[CHAMADA C]**
 

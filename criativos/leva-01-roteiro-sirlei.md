@@ -1,7 +1,7 @@
 CC_VID_032
 Ele tem 64 anos, trabalha como pintor, não tem celular…
 e conquistou mais de 5 milhões de visualizações na internet cantando Elton John.
-Esse é [nome do pintor], de Teresina, no Piauí.
+Esse é Ney Magrini, de Teresina, no Piauí.
 Ele começou a tocar ainda aos 19 anos.
 E, mesmo sem dominar o inglês, aprendeu sozinho a interpretar músicas no idioma.
 Durante um encontro com os amigos, no meio da rua, ele foi acompanhado por um tecladista e começou a cantar.
@@ -27,7 +27,7 @@ Ele está aqui embaixo.
 Toca em "Saiba mais" e assiste.
 CC_VID_032_V2
 Esse homem passou décadas sendo conhecido por uma parte pequena do que ele sabe fazer.
-Esse é [nome do pintor], de Teresina, no Piauí.
+Esse é Ney Magrini, de Teresina, no Piauí.
 Ele começou a tocar ainda aos 19 anos.
 E, mesmo sem dominar o inglês, aprendeu sozinho a interpretar músicas no idioma.
 Durante um encontro com os amigos, no meio da rua, ele foi acompanhado por um tecladista e começou a cantar.

@@ -69,7 +69,7 @@ A chamada leva para a VSL e **não cria objeção nem medo de errar** (sem "pra 
 - **Formato:** história real + ponte, tela dividida (cena em cima, Sirlei embaixo, no carro). Tarja: "QUANTOS TALENTOS VOCÊ ESTÁ ESCONDENDO?"
 - **Referência:** reel `DgiuAIqywoe`
 - **Ideia:** o reel inteiro já é um criativo no formato do método (curiosidade → ponte → problema → lição). Corta só o "comenta comunicar" e entra a chamada A.
-- ⚠️ **Direito de imagem:** o vídeo do pintor é de terceiros. Para anúncio pago, o ideal é pedir autorização a quem gravou ou trocar por captura de tela da notícia/foto autorizada. Confirmar o nome dele (a transcrição saiu "Neymar Green") e "Teresina, no Piauí".
+- ⚠️ **Direito de imagem:** o vídeo do pintor é de terceiros. Para anúncio pago, o ideal é pedir autorização a quem gravou ou trocar por captura de tela da notícia/foto autorizada. Nome confirmado: Ney Magrini (Teresina, no Piauí).
 
 **[GANCHO 1]** (original)
 > Ele tem 64 anos, trabalha como pintor, não tem celular…

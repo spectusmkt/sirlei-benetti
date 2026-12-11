@@ -1,4 +1,1 @@
-{"src":"brutos/041.mov","tr":"tr/041.json","out":"out/CC_VID_041_V2.mp4",
-"segs":[[1.65,6.45],[7.16,8.32],[8.88,11.06],[11.10,14.62],[15.16,16.02],[16.32,19.32]],
-"headline":"VOCÊ JÁ TEVE A MELHOR IDEIA DA SALA E FICOU QUIETO?","headline_dur":3.6,
-"enfase":{"competência":"COMPETÊNCIA","jeito":"TEM JEITO"}}
+{"src": "brutos/041.mov", "tr": "tr/041.json", "out": "out/CC_VID_041_V2.mp4", "segs": [[1.65, 6.45], [7.16, 8.32], [8.88, 11.06], [11.1, 14.62], [15.16, 16.02], [16.32, 19.32]], "headline": "VOCÊ JÁ TEVE A MELHOR IDEIA DA SALA E FICOU QUIETO?", "headline_dur": 3.6, "enfase": ["quieto", "competência", "valor", "tem jeito"]}

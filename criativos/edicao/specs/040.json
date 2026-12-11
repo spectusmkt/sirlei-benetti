@@ -1,4 +1,1 @@
-{"src":"brutos/040.mov","tr":"tr/040.json","out":"out/CC_VID_040.mp4",
-"segs":[[0.0,3.30],[3.82,5.55],[5.55,6.95],[7.32,9.10],[9.18,10.95],[11.18,13.30],[13.80,16.35],[16.55,19.25],[19.72,21.80],[21.90,25.55],[25.80,29.30],[29.30,31.05],[31.65,35.30],[35.75,40.45],[40.70,46.25],[46.70,47.45],[47.92,49.60]],
-"headline":"TODO MUNDO APLAUDE O PALCO. QUASE NINGUÉM VÊ O BASTIDOR.","headline_dur":4.6,
-"enfase":{"bastidor#2":"BASTIDOR","palco#2":"PALCO","esconder":"ESCONDER"}}
+{"src": "brutos/040.mov", "tr": "tr/040.json", "out": "out/CC_VID_040.mp4", "segs": [[0.0, 3.3], [3.82, 5.55], [5.55, 6.95], [7.32, 9.1], [9.18, 10.95], [11.18, 13.3], [13.8, 16.35], [16.55, 19.25], [19.72, 21.8], [21.9, 25.55], [25.8, 29.3], [29.3, 31.05], [31.65, 35.3], [35.75, 40.45], [40.7, 46.25], [46.7, 47.45], [47.92, 49.6]], "headline": "TODO MUNDO APLAUDE O PALCO. QUASE NINGUÉM VÊ O BASTIDOR.", "headline_dur": 4.6, "enfase": ["vive no bastidor", "bem feito", "perceber", "não é visto", "levar para o palco", "outra pessoa", "esconder", "próxima conversa importante"]}

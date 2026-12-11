@@ -1,8 +1,1 @@
-{"src":"brutos/037.mov","tr":"tr/037.json","out":"out/CC_VID_037.mp4",
-"segs":[[0.0,4.80],[5.28,6.40],[6.48,9.98],[10.25,10.78],[11.38,15.15],[15.25,20.15],[20.40,24.25],[24.55,26.10],[26.25,28.60],[28.56,32.30],[33.05,35.40],[35.52,37.45],[37.93,41.35],[41.57,43.75],[44.13,45.75],[46.18,47.35],[47.70,48.45],[48.52,50.45],[50.45,54.50],[55.12,57.18],[57.16,62.40],[62.90,66.55],[66.62,68.30]],
-"headline":"ESSAS SÃO AS MENSAGENS QUE EU MAIS RECEBO","headline_dur":3.6,
-"pb":[15],
-"fixos":[{"seg":4,"estilo":"Msg","texto":"“Sirlei, eu sei o que falar,\\Nmas na reunião eu travo.”"},
-{"seg":5,"estilo":"Msg","texto":"“Tenho vergonha de falar\\Nporque acho que falo errado.”"},
-{"seg":6,"estilo":"Msg","texto":"“Já fiz curso de oratória\\Ne continuo travando.”"}],
-"enfase":{"antes":"ANTES","julgamento":"MEDO DO JULGAMENTO","décadas":"+20 ANOS NA TV"}}
+{"src": "brutos/037.mov", "tr": "tr/037.json", "out": "out/CC_VID_037.mp4", "segs": [[0.0, 4.8], [5.28, 6.4], [6.48, 9.98], [10.25, 10.78], [11.38, 15.15], [15.25, 20.15], [20.4, 24.25], [24.55, 26.1], [26.25, 28.6], [28.56, 32.3], [33.05, 35.4], [35.52, 37.45], [37.93, 41.35], [41.57, 43.75], [44.13, 45.75], [46.18, 47.35], [47.7, 48.45], [48.52, 50.45], [50.45, 54.5], [55.12, 57.18], [57.16, 62.4], [62.9, 66.55], [66.62, 68.3]], "headline": "ESSAS SÃO AS MENSAGENS QUE EU MAIS RECEBO", "headline_dur": 3.6, "pb": [15], "fixos": [{"seg": 4, "estilo": "Msg", "texto": "“Sirlei, eu sei o que falar,\\Nmas na reunião eu travo.”"}, {"seg": 5, "estilo": "Msg", "texto": "“Tenho vergonha de falar\\Nporque acho que falo errado.”"}, {"seg": 6, "estilo": "Msg", "texto": "“Já fiz curso de oratória\\Ne continuo travando.”"}], "enfase": ["conhecimento", "entregam", "escondem", "técnica de oratória", "antes", "medo do julgamento", "decidir por você", ["duas décadas", "+20 ANOS NA TV"], "instagram"]}

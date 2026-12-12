@@ -29,27 +29,32 @@ def shadowed(img, radius=28, off=10, alpha=110, pad=40):
     base.alpha_composite(img, (pad, pad))
     return base
 
-def avatar(size, cores):
-    a = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    g = Image.new("RGBA", (size, size))
-    gd = ImageDraw.Draw(g)
-    for y in range(size):
-        k = y / size
-        c = tuple(int(cores[0][i] * (1 - k) + cores[1][i] * k) for i in range(3))
-        gd.line([(0, y), (size, y)], fill=c + (255,))
+import random
+def avatar(size, seed=0):
+    """foto de perfil borrada (parece uma foto real desfocada)"""
+    rnd = random.Random(seed)
+    s = size * 3
+    bgs = [(120, 140, 160), (190, 170, 140), (90, 110, 90), (200, 190, 185), (60, 70, 90), (170, 120, 110)]
+    skins = [(232, 190, 160), (205, 160, 125), (160, 115, 85), (240, 205, 180)]
+    hairs = [(60, 40, 30), (110, 80, 50), (200, 170, 110), (30, 25, 25)]
+    im = Image.new("RGB", (s, s), rnd.choice(bgs))
+    d = ImageDraw.Draw(im)
+    hc, sc = rnd.choice(hairs), rnd.choice(skins)
+    ox = rnd.uniform(-0.08, 0.08) * s
+    d.ellipse((s*0.22+ox, s*0.12, s*0.78+ox, s*0.80), fill=hc)
+    d.ellipse((s*0.33+ox, s*0.24, s*0.67+ox, s*0.68), fill=sc)
+    d.ellipse((s*0.10+ox, s*0.72, s*0.90+ox, s*1.40), fill=rnd.choice(bgs[::-1]))
+    im = im.filter(ImageFilter.GaussianBlur(s * 0.09)).resize((size, size), Image.LANCZOS).convert("RGBA")
     m = Image.new("L", (size, size), 0); ImageDraw.Draw(m).ellipse((0, 0, size - 1, size - 1), fill=255)
-    a.paste(g, (0, 0), m)
-    d = ImageDraw.Draw(a)  # silhueta
-    s = size
-    d.ellipse((s*0.34, s*0.20, s*0.66, s*0.52), fill=(255, 255, 255, 200))
-    d.pieslice((s*0.18, s*0.56, s*0.82, s*1.2), 180, 360, fill=(255, 255, 255, 200))
-    a.putalpha(Image.composite(a.split()[3], Image.new("L", (s, s), 0), m))
-    return a
+    im.putalpha(m)
+    return im
 
 def blurname(d, x, y, w, h, cor):
     d.rounded_rectangle((x, y, x + w, y + h), radius=h // 2, fill=cor)
 
-def chat(tipo, msgs, path, hora="09:14"):
+def chat(tipo, msgs, path, hora="09:14", seed=0):
+    rnd = random.Random(seed + 7)
+    nw = rnd.randint(150, 260)
     W = 900
     insta = tipo == "insta"
     ft = F("Inter-Regular.otf", 40)
@@ -71,8 +76,8 @@ def chat(tipo, msgs, path, hora="09:14"):
         d.rounded_rectangle((0, 0, W - 1, H - 1), radius=R, fill=(0, 0, 0, 245))
         d.line((0, head, W, head), fill=(38, 38, 38), width=2)
         d.text((38, 36), "‹", font=F("Inter-Light.otf", 64), fill=(245, 245, 245))
-        img.alpha_composite(avatar(72, [(253, 186, 70), (214, 41, 118)]), (100, 30))
-        blurname(d, 192, 40, 210, 26, (70, 70, 70))
+        img.alpha_composite(avatar(72, seed), (100, 30))
+        blurname(d, 192, 40, nw, 26, (70, 70, 70))
         blurname(d, 192, 80, 130, 18, (48, 48, 48))
         # ícones
         d.ellipse((W - 170, 46, W - 132, 84), outline=(245, 245, 245), width=4)
@@ -81,7 +86,7 @@ def chat(tipo, msgs, path, hora="09:14"):
         t = f"Hoje {hora}"
         d.text(((W - tmp.textlength(t, font=fs)) / 2, y), t, font=fs, fill=(140, 140, 140))
         y += 56
-        av = avatar(52, [(253, 186, 70), (214, 41, 118)])
+        av = avatar(52, seed)
         for k, (lines, lw) in enumerate(bubbles):
             bh = len(lines) * 54 + 34
             x0 = 96
@@ -97,8 +102,8 @@ def chat(tipo, msgs, path, hora="09:14"):
         ImageDraw.Draw(hd).rounded_rectangle((0, 0, W - 1, head + R), radius=R, fill=(0, 128, 105, 255))
         img.alpha_composite(hd.crop((0, 0, W, head)), (0, 0))
         d.text((32, 30), "‹", font=F("Inter-Light.otf", 64), fill=(255, 255, 255))
-        img.alpha_composite(avatar(72, [(200, 208, 214), (160, 170, 178)]), (88, 29))
-        blurname(d, 180, 40, 220, 26, (110, 190, 175))
+        img.alpha_composite(avatar(72, seed), (88, 29))
+        blurname(d, 180, 40, nw, 26, (110, 190, 175))
         d.text((180, 76), "online", font=F("Inter-Regular.otf", 26), fill=(220, 240, 235))
         # padrão discreto do fundo
         for yy in range(head + 20, H - 20, 70):
@@ -156,6 +161,9 @@ def card(tipo, texto, path, n=None):
     shadowed(img).save(path)
 
 if __name__ == "__main__":
+    for k, m in enumerate(["Sirlei, eu sei o que falar, mas na reunião eu travo.", "Tenho vergonha de falar porque acho que falo errado."]):
+        chat("insta", [m], f"teste/insta{k}.png", seed=k); chat("whats", [m], f"teste/whats{k}.png", seed=k + 5)
+    raise SystemExit
     msgs = ["Sirlei, eu sei o que falar, mas na reunião eu travo.", "Tenho vergonha de falar porque acho que falo errado.", "Já fiz curso de oratória e continuo travando."]
     chat("insta", msgs, "teste/insta.png")
     chat("whats", msgs[:2], "teste/whats.png")

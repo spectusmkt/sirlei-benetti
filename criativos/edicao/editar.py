@@ -27,6 +27,8 @@ for seg in json.load(open(S["tr"])):
         words.append((w["start"], w["end"], w["word"].strip()))
 
 segs = S["segs"]
+for x in segs:
+    if isinstance(x, dict) and "reacao" in x: x["d"] = x["reacao"][1] - x["reacao"][0]; x["ins"] = x["top"]
 def is_ins(i): return isinstance(segs[i], dict)
 def raw_len(i): return segs[i]["d"] * SPEED if is_ins(i) else segs[i][1] - segs[i][0]
 
@@ -152,12 +154,12 @@ if S.get("chat"):
     msg_segs |= set(range(min(_cs), max(_cs) + 1))
 for c in chunks:
     if c[1] - c[0] < 0.05 or c[3] in msg_segs: continue
-    pos = "\\pos(540,1820)" if c[3] in split_segs else ""
+    pos = f"\\pos(540,{S.get('leg_split_y', 995)})" if c[3] in split_segs else ""
     ass.append(f"Dialogue: 1,{ts(c[0])},{ts(c[1])},Leg,,0,0,0,,{{{pos}}}{c[2]}")
 # destaques: três estilos que se alternam (serifa itálica em foco, caixa alta abrindo o espaçamento, marca-texto dourado)
 estilos = S.get("enf_estilos", ["S", "B", "M"])
 for n_e, e in enumerate(sorted(enf_events)):
-    y = 1830 if e[3] in split_segs else LEG_Y
+    y = S.get('leg_split_y', 995) + 20 if e[3] in split_segs else LEG_Y
     st = estilos[n_e % len(estilos)]
     if st == "S":
         txt = e[2] or e[4]
@@ -193,7 +195,20 @@ def is_hlg(path):
 TONEMAP = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,"
            "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=contrast=1.12:saturation=1.2:brightness=0.03:gamma=1.05")
 TR = S.get("trans_dur", 0.23)          # duração da transição (tempo do bruto)
-TRANS = S.get("trans", ["fade", "fade", "smoothup", "fade", "fade", "zoomin"])
+TRANS = S.get("trans", ["fade"])
+def _txt(i):
+    return " ".join(w[2] for w in kept if w[3] == i)
+if "trans_em" in S:
+    TRANS_EM = set(S["trans_em"])
+else:  # heurística: só depois de frase concluída e pausa longa no bruto (mudança de assunto)
+    TRANS_EM, last = set(), -9
+    for i in range(1, len(segs)):
+        if is_ins(i) or is_ins(i - 1): continue
+        gap = segs[i][0] - segs[i - 1][1]
+        if gap >= 1.2 and re.search(r"[.?!]$", _txt(i - 1).strip()) and i - last >= 3:
+            TRANS_EM.add(i); last = i
+print("transições em", sorted(TRANS_EM), flush=True)
+if os.environ.get("SO_TRANS"): sys.exit()
 
 def norm(label_in, path):
     if is_hlg(path): return f"{label_in}{TONEMAP}"
@@ -226,7 +241,13 @@ def run(cmd):
 pb = set(S.get("pb", []))
 splitmap = {x["seg"]: x for x in S.get("split", [])}
 imgmap = {x["seg"]: x for x in S.get("img", [])}
-ZR = S.get("zoom_rate", 0.022)  # quanto aproxima por segundo
+ZR = S.get("zoom_rate", 0.010)  # quanto aproxima por segundo
+bloco, bini, b = [], [], 0
+for i in range(len(segs)):
+    if i in TRANS_EM: b += 1
+    bloco.append(b)
+ini_bloco = {}
+for i in range(len(segs)): ini_bloco.setdefault(bloco[i], offs[i])
 enf_by_seg = {}
 for e in enf_events:
     i = e[3]; enf_by_seg.setdefault(i, []).append(e[0] * SPEED - offs[i])
@@ -235,11 +256,18 @@ for e in enf_events:
 NSEG = len(segs)
 nfr = []
 for i in range(NSEG):
-    tail = KTR if i < NSEG - 1 else 0
+    tail = KTR if (i + 1) in TRANS_EM else 0
     n = G[i + 1] - G[i] + tail; nfr.append(n)
     L = n / FPS
     ins, k_extra = [], 1
-    if is_ins(i):
+    if is_ins(i) and "reacao" in segs[i]:
+        x = segs[i]; a0 = x["reacao"][0]
+        ins += ["-ss", f"{a0:.3f}", "-t", f"{L / SPEED + 0.3:.3f}", "-an", "-i", S["src"],
+                "-ss", f"{x['ss']:.3f}", "-t", f"{L / SPEED + 0.3:.3f}", "-an", "-i", x["top"]]
+        v = (norm("[0:v]", S["src"]) + f",setpts=PTS-STARTPTS,fps=30,crop={W}:{H//2}:0:{S.get('face_y', 300)},setsar=1[bot];"
+             + norm("[1:v]", x["top"]) + f",setpts=PTS-STARTPTS,fps=30,crop={x['crop']},scale={W}:{H//2}:force_original_aspect_ratio=increase,crop={W}:{H//2},setsar=1,format=yuv420p[top];"
+             f"[top][bot]vstack,setpts=PTS*{SPEED},fps=30,tpad=stop_mode=clone:stop_duration=1")
+    elif is_ins(i):
         x = segs[i]
         ins += ["-ss", f"{x['ss']:.3f}", "-t", f"{L / SPEED + 0.3:.3f}", "-an", "-i", x["ins"]]
         v = norm("[0:v]", x["ins"]) + ",setpts=PTS-STARTPTS,fps=30"
@@ -249,20 +277,20 @@ for i in range(NSEG):
     else:
         a0, b0 = segs[i]
         ins += ["-ss", f"{a0:.3f}", "-t", f"{L + 0.3:.3f}", "-an", "-i", S["src"]]
-        z = f"1+{ZR}*t" + "".join(f"+0.045*{ease(t0)}" for t0 in enf_by_seg.get(i, []))
-        z = f"min({z},1.2)"
+        t_bl = offs[i] - ini_bloco[bloco[i]]
+        z = f"min(1+{ZR}*(t+{t_bl:.3f}),1.10)" if bloco[i] % 2 == 1 or S.get("zoom_sempre") else "1"
         v = norm("[0:v]", S["src"]) + ",setpts=PTS-STARTPTS,fps=30,tpad=stop_mode=clone:stop_duration=1"
         if i in splitmap or i in imgmap:
-            v += f",crop={W}:{H//2}:0:{S.get('face_y', 300)}," + zoom(W, H // 2, "1+0.015*t", 0.4)
+            v += f",crop={W}:{H//2}:0:{S.get('face_y', 300)}"
         else:
-            v += "," + zoom(W, H, z, S.get("zoom_y", 0.30))
+            v += ("," + zoom(W, H, z, S.get("zoom_y", 0.30))) if z != "1" else ""
         if i in pb: v += ",hue=s=0"
         v += f",trim=end_frame={n},setpts=PTS-STARTPTS,setsar=1,format=yuv420p"
         if i in splitmap:
             x = splitmap[i]; ins += ["-an", "-i", x["src"]]
             v += (f"[bot];" + norm("[1:v]", x["src"]) + f",trim={x.get('ss',0)}:{x.get('ss',0)+L+0.2},setpts=PTS-STARTPTS,fps=30,"
                   f"crop={x['crop']},scale={W}:{H//2}:force_original_aspect_ratio=increase,crop={W}:{H//2},setsar=1,"
-                  + zoom(W, H // 2, "1+0.02*t", 0.5) + f",tpad=stop_mode=clone:stop_duration=1,trim=end_frame={n},format=yuv420p[top];[top][bot]vstack")
+                  + f"tpad=stop_mode=clone:stop_duration=1,trim=end_frame={n},format=yuv420p[top];[top][bot]vstack")
         if i in imgmap:
             x = imgmap[i]; ins += ["-loop", "1", "-t", f"{L + 0.3:.3f}", "-i", x["src"]]
             v += (f"[bot];" + norm("[1:v]", x["src"]) + f",fps=30,trim=end_frame={n},setpts=PTS-STARTPTS,"
@@ -274,7 +302,7 @@ for i in range(NSEG):
 # 2) transições (rabo do trecho anterior se fundindo com o começo do próximo) e miolos; o áudio segue com corte seco, sem defasar
 lista = []
 for i in range(NSEG):
-    if i > 0:
+    if i in TRANS_EM:
         tr = TRANS[(i - 1) % len(TRANS)]
         if is_ins(i) or is_ins(i - 1): tr = "fade"
         run(["-i", f"{tmpd}/p{i-1:02d}.mp4", "-i", f"{tmpd}/p{i:02d}.mp4", "-filter_complex",
@@ -282,8 +310,8 @@ for i in range(NSEG):
              f"[a][b]xfade=transition={tr}:duration={KTR/FPS:.4f}:offset=0,trim=end_frame={KTR},format=yuv420p[v]",
              "-map", "[v]", "-frames:v", str(KTR), "-r", "30"] + INTER + [f"{tmpd}/t{i:02d}.mp4"])
         lista.append(f"t{i:02d}.mp4")
-    ini = KTR if i > 0 else 0
-    fim = nfr[i] - (KTR if i < NSEG - 1 else 0)
+    ini = KTR if i in TRANS_EM else 0
+    fim = nfr[i] - (KTR if (i + 1) in TRANS_EM else 0)
     run(["-i", f"{tmpd}/p{i:02d}.mp4", "-vf", f"trim=start_frame={ini}:end_frame={fim},setpts=PTS-STARTPTS",
          "-frames:v", str(fim - ini), "-r", "30"] + INTER + [f"{tmpd}/m{i:02d}.mp4"])
     lista.append(f"m{i:02d}.mp4")
@@ -325,10 +353,10 @@ if S.get("chat"):
     ch = S["chat"]; ms = ch["msgs"]
     for k in range(len(ms)):
         p = f"cards/{base}_chat{k}.png"
-        cards.chat(ch.get("tipo", "insta"), [m[1] for m in ms[:k+1]], p)
-        t0 = seg_ini(ms[k][0]) + (0 if k == 0 else 0.1)
-        t1 = seg_ini(ms[k+1][0]) + 0.35 if k + 1 < len(ms) else seg_fim(ch.get("ate", ms[-1][0]))
-        ovs.append((p, t0, t1, k == 0, k == len(ms) - 1))
+        horas = ["09:14", "21:47", "13:02", "18:26", "07:58"]
+        cards.chat(ch.get("tipo", "insta"), [ms[k][1]], p, hora=horas[k % 5], seed=k * 3 + 1)
+        t0 = seg_ini(ms[k][0]); t1 = seg_fim(ms[k][0])
+        ovs.append((p, t0, t1, True, True))
 for n_c, c in enumerate(S.get("cards", [])):
     p = f"cards/{base}_card{n_c}.png"
     cards.card(c["tipo"], c["texto"], p, c.get("n"))

@@ -50,7 +50,7 @@ for i in range(len(segs)):
             kept.append([map_t(max(ws, a), i), map_t(min(we, b), i), tx, i])
 
 # correções de transcrição
-_fix = {"sirle": "Sirlei", "terezina": "Teresina", "seba": "Saiba", "sabá": "Saiba", "toquem": "toque em", "oratório": "oratória"}
+_fix = {"sirle": "Sirlei", "terezina": "Teresina", "seba": "Saiba", "sabá": "Saiba", "toquem": "toque em", "oratório": "oratória", "guaira": "Guaíra"}
 def base_of(t): return re.sub(r"[.,!?;:…]", "", t).lower()
 _k2 = []
 for j, w in enumerate(kept):
@@ -192,7 +192,7 @@ def is_hlg(path):
     return r in ("arib-std-b67", "smpte2084")
 TONEMAP = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,"
            "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=contrast=1.12:saturation=1.2:brightness=0.03:gamma=1.05")
-TR = S.get("trans_dur", 0.22)          # duração da transição (tempo do bruto)
+TR = S.get("trans_dur", 0.23)          # duração da transição (tempo do bruto)
 TRANS = S.get("trans", ["fade", "fade", "smoothup", "fade", "fade", "zoomin"])
 
 def norm(label_in, path):
@@ -213,70 +213,106 @@ enf_by_seg = {}
 for e in enf_events:
     i = e[3]; enf_by_seg.setdefault(i, []).append(e[0] * SPEED - offs[i])
 
-inputs, fc, extra = [], [], {}
-NSEG = len(segs)
-for i in range(NSEG):
-    tail = TR if i < NSEG - 1 else 0
-    if is_ins(i):
-        x = segs[i]; inputs += ["-ss", f"{x['ss']:.3f}", "-t", f"{x['d'] + tail / SPEED + 0.1:.3f}", "-i", x["ins"]]
-    else:
-        a, b = segs[i]; inputs += ["-ss", f"{a:.3f}", "-t", f"{b - a + tail + 0.1:.3f}", "-i", S["src"]]
-def add_input(path, loop=False, dur=None):
-    key = (path, dur)
-    if key not in extra:
-        inputs.extend((["-loop", "1"] if loop else []) + (["-t", f"{dur:.3f}"] if dur else []) + ["-i", path])
-        extra[key] = len(extra) + NSEG
-    return extra[key]
+FPS = 30
+KTR = round(TR * FPS)                     # quadros de transição
+G = [round(o * FPS) for o in offs] + [round(acc * FPS)]   # quadro global onde começa cada trecho
+tmpd = "tmp_" + os.path.basename(S["out"]).replace(".mp4", "")
+os.makedirs(tmpd, exist_ok=True)
+INTER = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "13", "-pix_fmt", "yuv420p", "-an"]
+def run(cmd):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y"] + cmd)
+    if r.returncode: print("ERRO em", cmd[-1]); sys.exit(1)
 
 pb = set(S.get("pb", []))
 splitmap = {x["seg"]: x for x in S.get("split", [])}
 imgmap = {x["seg"]: x for x in S.get("img", [])}
 ZR = S.get("zoom_rate", 0.022)  # quanto aproxima por segundo
+enf_by_seg = {}
+for e in enf_events:
+    i = e[3]; enf_by_seg.setdefault(i, []).append(e[0] * SPEED - offs[i])
+
+# 1) cada trecho vira um arquivo (com um rabo extra de KTR quadros para a transição)
+NSEG = len(segs)
+nfr = []
 for i in range(NSEG):
-    tail = TR if i < NSEG - 1 else 0
-    L = raw_len(i) + tail
+    tail = KTR if i < NSEG - 1 else 0
+    n = G[i + 1] - G[i] + tail; nfr.append(n)
+    L = n / FPS
+    ins, k_extra = [], 1
+    if is_ins(i):
+        x = segs[i]
+        ins += ["-ss", f"{x['ss']:.3f}", "-t", f"{L / SPEED + 0.3:.3f}", "-an", "-i", x["ins"]]
+        v = norm("[0:v]", x["ins"]) + ",setpts=PTS-STARTPTS,fps=30"
+        if "crop" in x: v += f",crop={x['crop']}"
+        v += f",scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1," + zoom(W, H, "1+0.012*t", 0.5)
+        v += f",setpts=PTS*{SPEED},fps=30,tpad=stop_mode=clone:stop_duration=1"
+    else:
+        a0, b0 = segs[i]
+        ins += ["-ss", f"{a0:.3f}", "-t", f"{L + 0.3:.3f}", "-an", "-i", S["src"]]
+        z = f"1+{ZR}*t" + "".join(f"+0.045*{ease(t0)}" for t0 in enf_by_seg.get(i, []))
+        z = f"min({z},1.2)"
+        v = norm("[0:v]", S["src"]) + ",setpts=PTS-STARTPTS,fps=30,tpad=stop_mode=clone:stop_duration=1"
+        if i in splitmap or i in imgmap:
+            v += f",crop={W}:{H//2}:0:{S.get('face_y', 300)}," + zoom(W, H // 2, "1+0.015*t", 0.4)
+        else:
+            v += "," + zoom(W, H, z, S.get("zoom_y", 0.30))
+        if i in pb: v += ",hue=s=0"
+        v += f",trim=end_frame={n},setpts=PTS-STARTPTS,setsar=1,format=yuv420p"
+        if i in splitmap:
+            x = splitmap[i]; ins += ["-an", "-i", x["src"]]
+            v += (f"[bot];" + norm("[1:v]", x["src"]) + f",trim={x.get('ss',0)}:{x.get('ss',0)+L+0.2},setpts=PTS-STARTPTS,fps=30,"
+                  f"crop={x['crop']},scale={W}:{H//2}:force_original_aspect_ratio=increase,crop={W}:{H//2},setsar=1,"
+                  + zoom(W, H // 2, "1+0.02*t", 0.5) + f",tpad=stop_mode=clone:stop_duration=1,trim=end_frame={n},format=yuv420p[top];[top][bot]vstack")
+        if i in imgmap:
+            x = imgmap[i]; ins += ["-loop", "1", "-t", f"{L + 0.3:.3f}", "-i", x["src"]]
+            v += (f"[bot];" + norm("[1:v]", x["src"]) + f",fps=30,trim=end_frame={n},setpts=PTS-STARTPTS,"
+                  f"{('crop='+x['crop']+',') if 'crop' in x else ''}scale={W}:{H//2}:force_original_aspect_ratio=increase,crop={W}:{H//2},setsar=1,"
+                  + zoom(W, H // 2, "1+0.03*t", 0.5) + f",format=yuv420p[top];[top][bot]vstack")
+    v += f",trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p[v]"
+    run(ins + ["-filter_complex", v, "-map", "[v]", "-frames:v", str(n), "-r", "30"] + INTER + [f"{tmpd}/p{i:02d}.mp4"])
+
+# 2) transições (rabo do trecho anterior se fundindo com o começo do próximo) e miolos; o áudio segue com corte seco, sem defasar
+lista = []
+for i in range(NSEG):
+    if i > 0:
+        tr = TRANS[(i - 1) % len(TRANS)]
+        if is_ins(i) or is_ins(i - 1): tr = "fade"
+        run(["-i", f"{tmpd}/p{i-1:02d}.mp4", "-i", f"{tmpd}/p{i:02d}.mp4", "-filter_complex",
+             f"[0:v]trim=start_frame={nfr[i-1]-KTR},setpts=PTS-STARTPTS[a];[1:v]trim=end_frame={KTR},setpts=PTS-STARTPTS[b];"
+             f"[a][b]xfade=transition={tr}:duration={KTR/FPS:.4f}:offset=0,trim=end_frame={KTR},format=yuv420p[v]",
+             "-map", "[v]", "-frames:v", str(KTR), "-r", "30"] + INTER + [f"{tmpd}/t{i:02d}.mp4"])
+        lista.append(f"t{i:02d}.mp4")
+    ini = KTR if i > 0 else 0
+    fim = nfr[i] - (KTR if i < NSEG - 1 else 0)
+    run(["-i", f"{tmpd}/p{i:02d}.mp4", "-vf", f"trim=start_frame={ini}:end_frame={fim},setpts=PTS-STARTPTS",
+         "-frames:v", str(fim - ini), "-r", "30"] + INTER + [f"{tmpd}/m{i:02d}.mp4"])
+    lista.append(f"m{i:02d}.mp4")
+open(f"{tmpd}/lista.txt", "w").write("".join(f"file '{x}'\n" for x in lista))
+
+# 3) montagem final: vídeo emendado + áudio dos trechos + legendas, conversas, música
+inputs = ["-f", "concat", "-safe", "0", "-i", f"{tmpd}/lista.txt"]
+fc, extra = [], {}
+for i in range(NSEG):
+    if is_ins(i):
+        x = segs[i]; inputs += ["-ss", f"{x['ss']:.3f}", "-t", f"{x['d']:.3f}", "-vn", "-i", x["ins"]]
+    else:
+        a0, b0 = segs[i]; inputs += ["-ss", f"{a0:.3f}", "-t", f"{b0 - a0:.3f}", "-vn", "-i", S["src"]]
+NBASE = NSEG + 1
+def add_input(path, loop=False, dur=None):
+    key = (path, dur)
+    if key not in extra:
+        inputs.extend((["-loop", "1"] if loop else []) + (["-t", f"{dur:.3f}"] if dur else []) + ["-i", path])
+        extra[key] = len(extra) + NBASE
+    return extra[key]
+for i in range(NSEG):
     if is_ins(i):
         x = segs[i]; d = x["d"]
-        v = norm(f"[{i}:v]", x["ins"]) + ",setpts=PTS-STARTPTS,fps=30"
-        if "crop" in x: v += f",crop={x['crop']}"
-        v += f",scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
-        v += "," + zoom(W, H, f"1+0.012*t", 0.5)
-        v += f",setpts=PTS*{SPEED},fps=30,tpad=stop_mode=clone:stop_duration=1,trim=0:{L:.3f},setpts=PTS-STARTPTS"
-        fc.append(v + f",format=yuv420p[v{i}]")
-        fc.append(f"[{i}:a]atrim=0:{d:.3f},asetpts=PTS-STARTPTS,aresample=48000,atempo={1/SPEED:.6f},volume={x.get('vol', 0.6)},afade=t=in:d=0.15,afade=t=out:st={d*SPEED-0.3:.3f}:d=0.3[a{i}]")
-        continue
-    a, b = segs[i]; d = b - a
-    z = f"1+{ZR}*t" + "".join(f"+0.045*{ease(t0)}" for t0 in enf_by_seg.get(i, []))
-    z = f"min({z},1.2)"
-    v = norm(f"[{i}:v]", S["src"]) + ",setpts=PTS-STARTPTS,fps=30,tpad=stop_mode=clone:stop_duration=1"
-    if i in splitmap or i in imgmap:
-        v += f",crop={W}:{H//2}:0:{S.get('face_y', 300)}," + zoom(W, H // 2, f"1+0.015*t", 0.4)
+        fc.append(f"[{i+1}:a]asetpts=PTS-STARTPTS,aresample=48000,atempo={1/SPEED:.6f},volume={x.get('vol', 0.6)},afade=t=in:d=0.15,afade=t=out:st={d*SPEED-0.3:.3f}:d=0.3[a{i}]")
     else:
-        v += "," + zoom(W, H, z, S.get("zoom_y", 0.30))
-    if i in pb: v += ",hue=s=0"
-    v += f",trim=0:{L:.3f},setpts=PTS-STARTPTS,setsar=1,format=yuv420p"
-    if i in splitmap:
-        x = splitmap[i]; k = add_input(x["src"])
-        v += (f"[bot{i}];" + norm(f"[{k}:v]", x["src"]) + f",trim={x.get('ss',0)}:{x.get('ss',0)+L},setpts=PTS-STARTPTS,fps=30,"
-              f"crop={x['crop']},scale={W}:{H//2}:force_original_aspect_ratio=increase,crop={W}:{H//2},setsar=1,"
-              + zoom(W, H // 2, "1+0.02*t", 0.5) + f",tpad=stop_mode=clone:stop_duration=1,trim=0:{L:.3f},format=yuv420p[top{i}];[top{i}][bot{i}]vstack")
-    if i in imgmap:
-        x = imgmap[i]; k = add_input(x["src"], loop=True, dur=L + 0.2)
-        v += (f"[bot{i}];" + norm(f"[{k}:v]", x["src"]) + f",fps=30,trim=0:{L:.3f},setpts=PTS-STARTPTS,"
-              f"{('crop='+x['crop']+',') if 'crop' in x else ''}scale={W}:{H//2}:force_original_aspect_ratio=increase,crop={W}:{H//2},setsar=1,"
-              + zoom(W, H // 2, "1+0.03*t", 0.5) + f",format=yuv420p[top{i}];[top{i}][bot{i}]vstack")
-    fc.append(v + f",format=yuv420p[v{i}]")
-    fc.append(f"[{i}:a]atrim=0:{d:.3f},asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.012,afade=t=out:st={max(0,d-0.02)}:d=0.02[a{i}]")
-
-# transições: cada trecho tem um rabo extra de TR que se funde com o começo do próximo (o áudio segue cortado seco, sem defasar)
-prev = "[v0]"
-for i in range(1, NSEG):
-    tr = TRANS[(i - 1) % len(TRANS)]
-    if is_ins(i) or is_ins(i - 1): tr = "fade"
-    fc.append(f"{prev}[v{i}]xfade=transition={tr}:duration={TR}:offset={offs[i]:.3f}[x{i}]")
-    prev = f"[x{i}]"
+        d = segs[i][1] - segs[i][0]
+        fc.append(f"[{i+1}:a]asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.012,afade=t=out:st={max(0,d-0.02)}:d=0.02[a{i}]")
 fc.append("".join(f"[a{i}]" for i in range(NSEG)) + f"concat=n={NSEG}:v=0:a=1[ac]")
-fc.append(f"{prev}trim=0:{acc:.3f},setpts=PTS/{SPEED},tpad=stop_mode=add:stop_duration={END}:color=black[vs]")
+fc.append(f"[0:v]setpts=N/{FPS}/TB/{SPEED},fps=30,tpad=stop_mode=add:stop_duration={END}:color=black[vs]")
 fc.append(f"[ac]atempo={SPEED},highpass=f=80,afftdn=nf=-25,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-14:TP=-1.5:LRA=7,apad=pad_dur={END}[voz]")
 fc.append(f"[vs]subtitles={assf}:fontsdir=fonts[vsub]")
 
@@ -313,7 +349,7 @@ fc.append(f"[{k}:v]format=rgba,trim=0:{END},setpts=PTS-STARTPTS+{total+2.4}/TB[m
 fc.append(f"{cur}[mao]overlay=x=W/2-55:y=H/2+120+12*sin(2*PI*t*2.2):enable='gte(t,{total+2.4})':eof_action=pass,format=yuv420p[vout]")
 mus = S.get("musica", "musica/trilha_propria.m4a")
 if mus and os.path.exists(mus):
-    km = len(extra) + NSEG
+    km = len(extra) + NBASE
     inputs.extend(["-stream_loop", "-1", "-i", mus])
     duck = "+".join(f"between(t,{seg_ini(i):.2f},{seg_fim(i):.2f})" for i in range(len(segs)) if is_ins(i)) or "0"
     fc.append(f"[{km}:a]aresample=48000,volume='if({duck},0.15,{S.get('mus_vol', 1.0)})':eval=frame,afade=t=in:d=0.6,afade=t=out:st={total+END-0.8}:d=0.8[mus]")
@@ -327,4 +363,6 @@ cmd = ["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", ";".join(fc
 os.makedirs(os.path.dirname(S["out"]), exist_ok=True)
 if os.environ.get("DRY"): open("_fc.txt", "w").write(";\n".join(fc)); sys.exit()
 r = subprocess.run(cmd)
+if r.returncode == 0:
+    import shutil; shutil.rmtree(tmpd)
 print(S["out"], f"{total+END:.1f}s", "OK" if r.returncode == 0 else "ERRO")

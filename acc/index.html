@@ -173,8 +173,8 @@ footer{padding:30px 0 44px;text-align:center;font-size:12px;color:var(--suave);b
     <p class="comp">Assista ao vídeo e descubra o que essas pessoas fazem de diferente, e como fazer o mesmo já na sua próxima reunião.</p>
     <p class="sub">Não tem a ver com curso de oratória, decorar técnicas ou virar outra pessoa.</p>
     <div class="video">
-      <!-- EMBED DO TESTE A/B DA VTURB (4 leads) -->
-      <vturb-smartplayer id="ab-6b0e15a4837f1bee9ed9e5ff" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/157368f2-5a28-44e2-a490-ab578db47c07/ab-test/6b0e15a4837f1bee9ed9e5ff/player.js", s.async=!0,document.head.appendChild(s); </script>
+      <!-- EMBED DA VSL CORTADA (Lead 3, 14:29). A página abre no pitch: ver PITCH_POR_VIDEO no fim do arquivo -->
+      <vturb-smartplayer id="vid-6b24c1cd27ff6fe1a5537955" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/157368f2-5a28-44e2-a490-ab578db47c07/players/6b24c1cd27ff6fe1a5537955/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
     </div>
   </div>
 </header>
@@ -355,13 +355,14 @@ document.querySelectorAll('a.cta').forEach(function(a){
 
 <script>
 /* ==================================================================
-   ABRE A PÁGINA NO PITCH DE CADA LEAD (teste A/B da VTurb)
+   ABRE A PÁGINA NO PITCH DO VÍDEO (vale para player avulso ou teste A/B da VTurb)
    Quando o player carrega, ele assume o ID do vídeo sorteado (vid-XXXX).
    A página lê esse ID e mostra tudo o que tem class="esconder" no pitch.
    Tempos = início do botão "GARANTA SUA VAGA AGORA!" de cada vídeo.
    Se trocar os vídeos ou os tempos, ajuste só esta tabela.
    ================================================================== */
 var PITCH_POR_VIDEO = {
+  "6b24c1cd27ff6fe1a5537955": 663,  // LEAD3 CORTADA v1 (11:03) - player atual
   "6b0e15457d84ea944bb2e05f": 975,  // LEAD1  (16:15)
   "6b0e157c7b838cb16c266f4e": 900,  // LEAD2  (15:00)
   "6b0e1501e7e75b7d381a7a89": 900,  // LEAD3  (15:00)
